@@ -6,27 +6,28 @@
   "systemFreight": true,
   "cycleSeconds": 5,
   "fabricationSeconds": 25,
+  "capitalShieldHP": 1680,
   "siegeEconomy": { "fissilesPerMissile": 6, "breachCharges": 5 },
   "fighter": { "Metals": 15, "Volatiles": 20 },
   "capital": { "Metals": 80, "Volatiles": 150 },
   "equipment": {
     "GateScramblers": { "Deflectors": 1, "WeaponsSystems": 1, "Fissiles": 60 },
-    "WeaponsSystems": { "Fissiles": 60, "Volatiles": 60 },
-    "Deflectors": { "Metals": 40, "Crystals": 60 },
+    "WeaponsSystems": { "Fissiles": 180, "Volatiles": 120 },
+    "Deflectors": { "Metals": 80, "Crystals": 120 },
     "EnergyFieldModules": { "Deflectors": 1, "Crystals": 90 },
     "PlasmaModules": { "WeaponsSystems": 2, "Crystals": 90 }
   },
   "builders": {
-    "Armory": { "Metals": 16, "Volatiles": 6, "Fissiles": 6 },
-    "Foundry": { "Metals": 16, "Volatiles": 6, "Crystals": 6 },
-    "Assembler": { "Metals": 24, "Volatiles": 18 },
-    "Mine":      { "Metals": 4,  "Volatiles": 6 },
-    "Refinery":  { "Metals": 4,  "Volatiles": 6 },
-    "Extractor": { "Metals": 8,  "Volatiles": 0 },
-    "Gate": { "Metals": 16, "Volatiles": 6, "Crystals": 12 },
-    "Harvester": { "Metals": 4, "Volatiles": 6 },
-    "ShieldGenerator": { "Metals": 16, "Volatiles": 0, "Crystals": 12 },
-    "Artillery": { "Metals": 16,  "Volatiles": 0, "Fissiles": 12 },
-    "Shipyard":  { "Metals": 160, "Volatiles": 240 }
+    "Armory": { "Metals": 32, "Volatiles": 12, "Fissiles": 12 },
+    "Foundry": { "Metals": 32, "Volatiles": 12, "Crystals": 12 },
+    "Assembler": { "Metals": 48, "Volatiles": 36 },
+    "Mine":      { "Metals": 8,  "Volatiles": 12 },
+    "Refinery":  { "Metals": 8,  "Volatiles": 12 },
+    "Extractor": { "Metals": 16,  "Volatiles": 0 },
+    "Gate": { "Metals": 32, "Volatiles": 12, "Crystals": 24 },
+    "Harvester": { "Metals": 8, "Volatiles": 12 },
+    "ShieldGenerator": { "Metals": 32, "Volatiles": 0, "Crystals": 24 },
+    "Artillery": { "Metals": 32,  "Volatiles": 0, "Fissiles": 24 },
+    "Shipyard":  { "Metals": 320, "Volatiles": 480 }
   }
 }
