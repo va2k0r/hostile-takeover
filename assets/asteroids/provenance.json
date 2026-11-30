@@ -17,7 +17,7 @@
     "md5": "e7c48b8902b9ac9f31432136713476fe"
   },
   "subject": "Fragments of the NWA 869 ordinary chondrite (L3–6), produced by a hypervelocity impact and scanned by X-ray microtomography.",
-  "adaptation": "Five shapes with different proportions selected from the 386 published L01 fragments. Simplified with meshoptimizer, centered at each mesh volume centroid, normalized to unit circumradius about that centroid, positions rounded, and exported as indexed triangle meshes. The game's asteroid instances reuse these shape models at visual scales.",
+  "adaptation": "Five shapes with different proportions selected from the 386 published L01 fragments. Simplified with meshoptimizer, centered at each mesh volume centroid, normalized to unit circumradius about that centroid, positions rounded, and exported as indexed triangle meshes. The game's asteroid instances reuse these shape models at visual scales. Cinematic levels retain normals and hemispherical visibility from the original geometry and use procedural stone textures. Rebuild belt-scans.glb with node scripts/asteroids/prepare-scans.mjs L01.zip.",
   "models": [
     {
       "name": "L01D192a",
@@ -26,7 +26,11 @@
       "originalSha256": "43a3309ff776035ef5455560f47b732a2699ed8ecec77eeb41b4b4feee6b4b21",
       "sourceTriangles": 20928,
       "shippedVertices": 30,
-      "shippedTriangles": 56
+      "shippedTriangles": 56,
+      "cinematicTriangles": {
+        "near": 6000,
+        "middle": 520
+      }
     },
     {
       "name": "L01D166a",
@@ -35,7 +39,11 @@
       "originalSha256": "a898349cfb211e6614482e9602f2ee1bf09a43be723617ab01a4dbfc6248800d",
       "sourceTriangles": 27970,
       "shippedVertices": 34,
-      "shippedTriangles": 64
+      "shippedTriangles": 64,
+      "cinematicTriangles": {
+        "near": 6000,
+        "middle": 520
+      }
     },
     {
       "name": "L01D180a",
@@ -44,7 +52,11 @@
       "originalSha256": "bba7fd6b2b04f7b2f105bbca074f0948898dbbd918f372f3c53d1f54a09a4d12",
       "sourceTriangles": 39232,
       "shippedVertices": 31,
-      "shippedTriangles": 58
+      "shippedTriangles": 58,
+      "cinematicTriangles": {
+        "near": 6000,
+        "middle": 520
+      }
     },
     {
       "name": "L01D057a",
@@ -53,7 +65,11 @@
       "originalSha256": "43ccc6e5095ed84b3917429908b22b073e1e133b6154f0b3e7260311f8695b6a",
       "sourceTriangles": 38632,
       "shippedVertices": 37,
-      "shippedTriangles": 70
+      "shippedTriangles": 70,
+      "cinematicTriangles": {
+        "near": 6000,
+        "middle": 520
+      }
     },
     {
       "name": "L01D109a",
@@ -62,7 +78,11 @@
       "originalSha256": "8ea7da4f548b0c7b504b3d1d9a8ea966428b78ee7f8a0977197a9c0520e70a03",
       "sourceTriangles": 39702,
       "shippedVertices": 33,
-      "shippedTriangles": 62
+      "shippedTriangles": 62,
+      "cinematicTriangles": {
+        "near": 6000,
+        "middle": 520
+      }
     }
   ]
 }
