@@ -22,14 +22,14 @@
   "builders": {
     "Armory": { "Metals": 240, "Volatiles": 360, "Fissiles": 360 },
     "Foundry": { "Metals": 240, "Volatiles": 360, "Crystals": 360 },
-    "Assembler": { "Metals": 960, "Volatiles": 1440 },
+    "Assembler": { "Metals": 480, "Volatiles": 720 },
     "Mine":      { "Metals": 48, "Volatiles": 72 },
     "Refinery":  { "Metals": 48, "Volatiles": 72 },
     "Extractor": { "Metals": 96, "Volatiles": 144 },
-    "Gate": { "Metals": 32, "Volatiles": 12, "Crystals": 24 },
+    "Gate": { "Metals": 96, "Volatiles": 36, "Crystals": 72 },
     "Harvester": { "Metals": 96, "Volatiles": 144 },
-    "ShieldGenerator": { "Metals": 32, "Volatiles": 0, "Crystals": 24 },
-    "Artillery": { "Metals": 32,  "Volatiles": 0, "Fissiles": 24 },
+    "ShieldGenerator": { "Metals": 96, "Volatiles": 0, "Crystals": 72 },
+    "Artillery": { "Metals": 96,  "Volatiles": 0, "Fissiles": 72 },
     "Shipyard":  { "Metals": 320, "Volatiles": 480 }
   }
 }
