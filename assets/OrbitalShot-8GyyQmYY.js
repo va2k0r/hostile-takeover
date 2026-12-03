@@ -1,0 +1,199 @@
+import{r as Fe,a as Ue,d as te,b as Pe,c as _e,o as Ae,e as qe,f as je}from"./orbit-C6T3ni-U.js";import{a8 as Le,a9 as fe,aa as Ve,c as X,J as Me,S as ae,A as We,ab as De,ac as Be,ad as ye,ae as Ee,af as Ie,a6 as ue,s as xe,G as ke,a as ve,V as j,a2 as le,k as $,U as re,ag as he,M as K,Q as Ge,ah as we,q as Ne,Y as Oe,ai as Ze,aj as $e,R as Qe,_ as He,ak as be}from"./three-BZC_FXkH.js";import{a as Xe}from"./visualScale-BOiDHuP3.js";import{g as Ye,S as Je,i as Ke,w as et,N as tt,j as at,h as ot,l as rt,d as nt,k as st,b as it}from"./SurfaceMaps-CxPW_z9y.js";import{ac as Se}from"./rules-CM4Xi6h6.js";import{b6 as lt,b1 as ct,P as ut,ab as pt,j as dt,W as ft,ad as mt,a8 as vt,a9 as ht,a6 as gt,aa as yt}from"./ftlCargo-D-_YCZet.js";import{c as ce,b as xt,t as wt}from"./game-BjR385q-.js";import{aw as bt}from"./stellarLight-BRapG5jQ.js";import{r as Ce,m as St}from"./modelUrl-CO1mQgoA.js";import"./productionCosts-BmkE2F2Q.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./preload-helper-PPVm8Dsz.js";function Mt(n,t,i,o,v,u,p){const b=new Le(64,{type:fe}),s=new Ve(u,p,b),h=t.background,D=t.backgroundIntensity,m=new Map;try{t.background=v,t.backgroundIntensity=.8,s.position.copy(o),s.update(n,t),i.traverse(a=>{if(a instanceof X)for(const k of Array.isArray(a.material)?a.material:[a.material])k instanceof Me&&m.set(k,k.envMap)});for(const a of m.keys())a.envMap=b.texture,a.needsUpdate=!0}catch(a){throw b.dispose(),a}finally{t.background=h,t.backgroundIntensity=D}return()=>{for(const[a,k]of m)a.envMap=k,a.needsUpdate=!0;b.dispose()}}function Dt(n,t,i,o){const u=new ae({uniforms:{radius:{value:6},field:{value:t},light:{value:i},phase:{value:o%4093/71}},vertexShader:`
+      uniform float radius;
+      varying vec3 shell, eye;
+      void main() {
+        shell = position * radius;
+        eye = (inverse(modelMatrix) * vec4(cameraPosition, 1.)).xyz;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(shell, 1.);
+      }`,fragmentShader:`
+      precision highp sampler3D;
+      uniform sampler3D field;
+      uniform float radius, phase;
+      uniform vec3 light;
+      varying vec3 shell, eye;
+      void main(){
+        vec3 ray = normalize(shell-eye);
+        float nearest = -dot(eye,ray);
+        vec3 impact = eye + nearest*ray;
+        float b2 = dot(impact,impact);
+        float halfChord = sqrt(max(0.,radius*radius-b2));
+        float entry = max(-nearest,-halfChord);
+        // End the integral at the near surface if this ray meets the photosphere.
+        float exitAt = b2<1. ? -sqrt(1.-b2) : halfChord;
+        float ds = max(0.,exitAt-entry)/32.;
+        vec3 axis = normalize(vec3(cos(phase),.67,sin(phase)));
+        float scattered = 0.;
+        for(int i=0;i<32;i++){
+          vec3 p=impact+ray*(entry+(float(i)+.5)*ds);
+          float r2=max(1.,dot(p,p)), invR=inversesqrt(r2);
+          vec3 n=p*invR;
+          float latitude=dot(n,axis);
+          float equator=1.-latitude*latitude;
+          vec2 structure=textureLod(field,n*.62+vec3(phase,.03/invR,0.),0.).rg;
+          float streamers=smoothstep(.32,.68,structure.r*.72+structure.g*.28);
+          float density=invR*invR*invR*(.30+.88*equator*streamers);
+          float dilution=(1./r2)/(1.+sqrt(max(0.,1.-1./r2)));
+          float mu=dot(n,ray);
+          scattered+=density*dilution*(1.+mu*mu)*ds;
+        }
+        gl_FragColor=vec4(light*scattered*.86,1.);
+      }`,side:De,transparent:!0,depthTest:!0,depthWrite:!1,blending:We}),p=new X(n,u);return p.frustumCulled=!1,p.renderOrder=-2,p}function kt(n,t,i){const o=new ae({uniforms:{surface:{value:1/t},density:{value:i}},vertexShader:`
+      varying vec3 shellPoint,eye;
+      void main(){
+        shellPoint=position;
+        eye=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,fragmentShader:`
+      uniform float surface,density;
+      varying vec3 shellPoint,eye;
+      void main(){
+        vec3 ray=normalize(shellPoint-eye);
+        vec3 closest=eye-dot(eye,ray)*ray;
+        float b2=dot(closest,closest);
+        float halfChord=sqrt(max(0.,1.-b2));
+        float entry=-halfChord;
+        float exitAt=b2<surface*surface ? -sqrt(surface*surface-b2) : halfChord;
+        float ds=(exitAt-entry)/12.;
+        float height=(1.-surface)*.24;
+        float column=0.;
+        for(int i=0;i<12;i++){
+          float t=entry+(float(i)+.5)*ds;
+          float altitude=max(0.,sqrt(b2+t*t)-surface);
+          column+=exp(-altitude/height)*ds;
+        }
+        // Molecular extinction by wavelength plus nearly neutral aerosol extinction.
+        vec3 extinction=vec3(.16,.36,.78)+vec3(.20);
+        gl_FragColor=vec4(exp(-extinction*(density*.17*column/height)),1.);
+      }`,transparent:!0,depthWrite:!1,side:De,blending:Ie,blendSrc:ye,blendDst:Ee,blendSrcAlpha:ye,blendDstAlpha:Be}),v=new X(n,o);return v.renderOrder=0,v}function Ct(n,t){const i=Ye("title-"+t.seed,{systemCount:4,planetsMin:5,planetsMax:7}),o=Se[((t.seed>>>4)+t.angle)%Se.length],v=i.systems.flatMap(c=>c.planets.map((L,e)=>({system:c,data:L,index:e}))),u=v.filter(c=>!!c.data.appearance.rings===t.preferRings),p=u.filter(c=>c.data.kind===o),b=p.length?p:u.length?u:v,{system:s,data:h,index:D}=b[t.seed%b.length],m=new Je(new lt(s)),a=ct(),k=new Ke(a,void 0,Math.min(et,n.capabilities.maxTextureSize)),U=new tt(a);k.bake(n,{kind:h.kind,seed:h.appearance.seed});const r=new ue(2,2),d=new xe(1,48,32),f={value:0},C=new at(s.star,d,r,a,m.light.uStarlight.value,U.medium,void 0,f),z=Dt(d,a,C.color,t.seed);C.group.add(z),U.setStars([{data:s,frame:m,position:m.origin,star:{color:m.light.uStarlight.value,luminosity:C.luminosity}}]);const g=new ke,T=new xe(1,128,72),M=ot(),R={value:0};g.add(C.group);const l=rt(h,m,g,D,{sphere:T,moonSphere:T,medium:U.medium,surfaces:k,noise:a,clouds:R,activity:f,detailSwitches:{value:new ve(1,1,1,1)},fineSurfaceLight:{value:!0}}),y={uStar:{value:new j},uStarRadius:{value:0}};for(const c of[l.surface,l.clouds,l.atmosphere,l.rings])c&&Object.assign(c.material.uniforms,y);l.surface.material.defines={...l.surface.material.defines,ORBITAL_EXPOSURE:1},l.orbit.visible=!1;for(const c of l.moons)c.mesh.visible=!1;l.surface.material.uniforms.uSurfaceDetail.value=1,l.surface.material.transparent=!1,l.clouds&&(l.clouds.visible=!0,l.clouds.material.uniforms.uOpacity.value=1);const F=l.atmosphere&&kt(T,l.atmosphere.scale.x,h.appearance.atmosphere);F&&l.atmosphere.add(F);const B=new j(0,1,0);return{group:g,world:i,noise:a,home:s,planet:l,star:C.group,starlight:m.light.uStarlight.value,layout(c,L,e,x,G){const w=G*e.projectionMatrix.elements[5]*c.planetaryRadius/c.planet.length();st(l,M,w,G),m.origin.copy(L),C.group.position.copy(L);const S=L.length()*Math.tan(t.solarRadius);C.photograph(S,10),m.light.uStarRadius.value=S;const V=1e5*c.planetaryRadius;y.uStar.value.copy(c.light).multiplyScalar(V),y.uStarRadius.value=V*Math.sin(t.solarRadius),m.light.uShadowCount.value=s.planets.length,m.light.uPlanets.value[D].set(c.planet.x,c.planet.y,c.planet.z,c.planetaryRadius);const W=l.rings?Fe(c.planet,t):c.bodyAttitude;return l.rings&&(l.rings.material.uniforms.uCasterMask.value=1<<D),l.surface.material.uniforms.uRingNormal.value.copy(B).applyQuaternion(W),l.root.position.copy(c.planet),l.root.scale.setScalar(c.planetaryRadius),l.tilt.quaternion.copy(W),e.updateMatrixWorld(),U.background(n,e,!0,!0,!0,!1,{width:x,height:G})},dispose(){nt(l),F?.material.dispose(),z.material.dispose(),C.dispose(),r.dispose(),d.dispose(),T.dispose(),M.dispose(),U.dispose(),k.dispose(),a.dispose()}}}const me=14,ne=120,ze="varying vec2 uv0;void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}",ge=`
+uniform sampler2D dustColumn;
+float beltBin(vec2 uv,float i){
+  if(i<0.)return 1.;
+  vec2 p=vec2(clamp(uv.x,0.,1.),(floor(i/4.)+clamp(uv.y,.5/${ne}.,1.-.5/${ne}.))/4.);
+  return texture2D(dustColumn,p)[int(mod(i,4.))];
+}
+float beltTransmission(vec2 uv,float depth){
+  float bin=clamp(depth/${me}.-1.,-1.,15.);
+  float i=floor(bin);return mix(beltBin(uv,i),beltBin(uv,min(15.,i+1.)),fract(bin));
+}`,Re=`
+vec3 dustLight(vec3 ray,vec3 sun){
+  float scattering=.23+.77*pow(max(0.,dot(ray,sun)),23.);
+  return vec3(.104,.083,.066)*scattering;
+}`;function zt(n,t,i,o,v,u){const p=new le(Math.max(96,Math.min(320,Math.round(ne*o))),4*ne,{depthBuffer:!1}),b=new ue(2,2),s=new ae({depthTest:!1,depthWrite:!1,toneMapped:!1,uniforms:{grain:{value:v},center:{value:t.center},pole:{value:t.pole},radius:{value:t.radius},tube:{value:new $(t.width,t.thickness)},lens:{value:new $(i*o,i)},minimumDepth:{value:u},panelSize:{value:new $(p.width,ne)}},vertexShader:ze,fragmentShader:`precision highp sampler3D;
+    uniform sampler3D grain;uniform vec3 center,pole;uniform vec2 tube,lens,panelSize;uniform float radius,minimumDepth;
+    varying vec2 uv0;
+    void main(){
+      float panel=floor(gl_FragCoord.y/panelSize.y);
+      vec2 uv=vec2(gl_FragCoord.x,mod(gl_FragCoord.y,panelSize.y))/panelSize;
+      vec3 ray=vec3((uv*2.-1.)*lens,-1.);
+      vec4 channels=vec4(1.);float column=0.;
+      for(int i=0;i<96;i++){
+        float z=(float(i)+.5)*(${me}./6.);
+        vec3 point=z*ray-center;
+        float h=dot(point,pole),dr=length(point-h*pole)-radius;
+        if(abs(dr)<3.9*tube.x&&abs(h)<5.*tube.y&&z>minimumDepth){
+          vec2 cloud=textureLod(grain,point*.022,0.).rg;
+          vec2 filaments=textureLod(grain,point*.076,0.).rg;
+          vec2 coord=vec2(dr/(1.15*tube.x),(h+(cloud.r-.5)*tube.y*2.5)/(1.22*tube.y));
+          float filon=.44+1.25*smoothstep(.31,.76,.6*cloud.r+.4*filaments.r);
+          float density=exp(-.5*dot(coord,coord))*filon*smoothstep(.24,.76,.67*cloud.r+.33*filaments.g);
+          column+=density*length(ray)*(${me}./6.)*.060*smoothstep(minimumDepth,minimumDepth+5.,z);
+        }
+        if(i%6==5){int j=i/6; if(j/4==int(panel))channels[j%4]=exp(-column);
+          if(j==int(panel)*4+3)break;}
+      }
+      gl_FragColor=channels;
+    }`}),h=new re;h.add(new X(b,s));const D=n.getRenderTarget();try{return n.setRenderTarget(p),n.render(h,new he),p}catch(m){throw p.dispose(),m}finally{n.setRenderTarget(D),b.dispose(),s.dispose()}}function Rt(n,t,i,o,v,u,p,b){return new ae({depthTest:!1,depthWrite:!1,transparent:!0,uniforms:{rockImage:{value:n.texture},rockZ:{value:n.depthTexture},worldZ:{value:t.depthTexture},dustColumn:{value:i},clip:{value:new $(o,v)},sun:{value:u},lens:{value:new $(b*p,p)}},vertexShader:ze,fragmentShader:ge+Re+`
+    varying vec2 uv0;uniform sampler2D rockImage,rockZ,worldZ;uniform vec2 clip,lens;uniform vec3 sun;
+    void main(){
+      float world=texture2D(worldZ,uv0).r,rock=texture2D(rockZ,uv0).r;
+      vec4 stone=texture2D(rockImage,uv0);float cover=rock<world?stone.a:0.;
+      if(cover<=0.)discard;
+      float z=rock;
+      float depth=clip.x*clip.y/(clip.y-z*(clip.y-clip.x)),t=beltTransmission(uv0,depth);
+      vec3 ray=normalize(vec3((uv0*2.-1.)*lens,-1.));
+      vec3 rgb=stone.rgb/max(cover,.001)*t+dustLight(ray,sun)*(1.-t);
+      gl_FragColor=vec4(rgb,cover);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`})}function Tt(n,t,i,o){return new ae({depthTest:!1,depthWrite:!1,uniforms:{dustColumn:{value:null},shotLens:{value:new $},sun:{value:new j},plate:{value:n.texture},depth:{value:n.depthTexture},pixel:{value:new $},solarDisk:{value:new ve},solarFront:{value:0},nearClip:{value:t},farClip:{value:i},focus:{value:o}},vertexShader:"varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",fragmentShader:`
+${ge}
+${Re}
+uniform vec2 shotLens;uniform vec3 sun;
+uniform sampler2D plate,depth;
+uniform vec2 pixel;
+uniform vec4 solarDisk;
+uniform float solarFront, nearClip, farClip, focus;
+varying vec2 vUv;
+
+// Integrate light from the extended, possibly eclipsed source through a circular
+// optical point-spread function. Each tap keeps the measured RGB of that ray.
+vec3 scatteredSun(vec2 sensor) {
+  vec2 p=(sensor-solarDisk.xy)/solarDisk.zw;
+  float r2=dot(p,p);
+  if(r2>=196.) return vec3(0.);
+  vec3 sum=vec3(0.);
+  for(int i=0;i<64;i++){
+    float n=float(i)+.5, a=n*2.39996323;
+    vec2 source=sqrt(n/64.)*vec2(cos(a),sin(a));
+    vec2 uv=solarDisk.xy+source*solarDisk.zw;
+    float visible=step(solarFront,texture2D(depth,uv).r);
+    vec3 radiance=texture2D(plate,uv).rgb*visible;
+    vec2 q=p-source;
+    float d=dot(q,q);
+    // Area-normalized Moffat profiles, integrated over the area of the unit disk.
+    float nearWing=.22*.9/.81*pow(1.+d/.81,-1.9);
+    float farWing=.29*.65/9.*pow(1.+d/9.,-1.65);
+    sum+=radiance*(nearWing+farWing);
+  }
+  return sum*((1.-smoothstep(144.,196.,r2))/64.);
+}
+void main(){
+  float d=texture2D(depth,vUv).x;
+  float z=nearClip*farClip/(farClip-d*(farClip-nearClip));
+  float coc=clamp(abs(1.-focus/z)-.18,0.,1.)*min(.00076,.58*pixel.y);
+  vec2 stepUV=coc*vec2(pixel.x/pixel.y,1.);
+  vec3 c=texture2D(plate,vUv).rgb*.34;
+  for(int i=0;i<6;i++){
+    float a=1.04719755*float(i);
+    c+=.11*texture2D(plate,vUv+stepUV*vec2(cos(a),sin(a))).rgb;
+  }
+  // Redistribute the scattered part of the measured source, retaining its hot core.
+  vec2 disk=(vUv-solarDisk.xy)/solarDisk.zw;
+  float core=1.-smoothstep(.94,1.,dot(disk,disk));
+  c*=1.-.51*core*step(solarFront,d);
+  c+=scatteredSun(vUv);
+  vec2 q=vUv*2.-1.;
+  float t=beltTransmission(vUv,z);
+  c=c*t+dustLight(normalize(vec3(q*shotLens,-1.)),sun)*(1.-t);
+  c+=vec3(.002,.003,.005);
+  c*=1.-.14*smoothstep(.35,1.75,dot(q,q));
+  gl_FragColor=vec4(c,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  gl_FragColor.rgb+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.;
+}`})}function Ft(n,t,i,o){const v=Math.tan(K.degToRad(t.fov)/2),u=i.clone().project(t),p=i.length()*Math.tan(o),b=p/(-2*i.z*v);n.uniforms.solarDisk.value.set(.5*u.x+.5,.5*u.y+.5,b/t.aspect,b);const s=i.clone().setLength(i.length()-p*1.15).project(t);n.uniforms.solarFront.value=s.z*.5+.5}const Ut=["Metals","Volatiles","Fissiles","Crystals"];function Pt(n,t,i,o,v,u,p,b){const s=Ce(i),h=n.world.systems.filter(A=>A.id!==t.id),D=h[Math.floor(s()*h.length)],[m,a]=s()<.5?[t,D]:[D,t],k=m.planets[Math.floor(s()*m.planets.length)],U=a.planets[Math.floor(s()*a.planets.length)],r=ut(n,m.id,a.id,n.local(m.id).berth(k.id),n.local(a.id).berth(U.id),0,n.rulebook.economy.ftl,void 0,{directFtl:!0}),d=Ut.filter(A=>(k.resources[A]??0)>0),f=p?"kit":d.length&&s()>.14?d[Math.floor(s()*d.length)]:"empty",C=A=>new j().fromArray(dt(n,r,A)),z=r.ftlEnd-r.ftlStart,g=r.ftlStart+z*(.35+.28*s()),T=C(g),M=Math.min(z*.43,6+s()*12),R=C(g-M*.5),y=C(g+M*.5).sub(R),F=Math.max(u.gateDepth+8,23),B=[[F,F+7],[55,82],[155,249],[F+9,53],[94,141]],[c,L]=B[o],e=K.lerp(c,L,s()),x=s()<.5?-1:1,G=K.degToRad((s()<.55?b.convoyAngle:b.crossingAngle)+(s()-.5)*28),w=(.13+.62*s())*(s()<.5?-1:1),S=new j(x*Math.cos(G),x*Math.sin(G),w).normalize(),V=Math.sqrt(48*e)*u.lens*(1.25+.7*s())/Math.max(.001,y.length()),W=new Ge().setFromUnitVectors(y.normalize(),S),N=(s()-.5)*1.55,O=o===0?.13+.62*s():-.22+1.04*s(),E=new j(N*e*u.lens*v,O*e*u.lens,-e),Q=E.clone().addScaledVector(S,u.planet.clone().sub(E).dot(S)).sub(u.planet),_=u.planetaryRadius*1.1;Q.length()<_&&E.addScaledVector(Q.clone().normalize(),_-Q.length());const I=A=>C(A).sub(T).multiplyScalar(V).applyQuaternion(W).add(E),H=z/64;let Z=g,Y=g;for(let A=0;A<=64;A++){const J=r.ftlStart+A*H,P=I(J),ie=-P.z*u.lens;-P.z>1&&Math.abs(P.x)<1.35*v*ie&&Math.abs(P.y)<1.35*ie&&(Z=Math.min(Z,J),Y=Math.max(Y,J))}const se=Math.max(r.start,Z-H-2),oe=Math.min(r.end,Y+H+pt.trailSeconds*2);return{journey:r,position:I,centerTime:g,load:f,depth:e,entry:se,exit:oe,wait:1+s()*5}}function _t(n){let t=0,i=n(0),o=-i.centerTime,v=0;return u=>{for(u<v&&(t=0,i=n(0),o=-i.centerTime),v=u;u>=o+i.exit+i.wait;){const p=o+i.exit+i.wait;i=n(++t),o=p-i.entry}return{mission:i,at:u-o}}}const At=new j(0,0,1);function qt(n,t,i,o,v,u){const p=new ft(n),b=new ke,s=Ce(i.seed^118860577),h=3+Math.floor(s()*3),D=Array.from({length:h},(m,a)=>{const k=a===1&&s()<.72||a>2&&s()<.3,U=k?"builder":"freighter",r=o.children.filter(e=>e.userData.role===U);if(!r.length)throw Error("No flight model for "+U);const d=r[Math.floor(s()*r.length)].clone(!0),f=new Map;function C(e){let x=f.get(e);return x||(x=e.clone(),x instanceof Me&&bt(x),f.set(e,x)),x}d.traverse(e=>{e instanceof X&&(e.material=Array.isArray(e.material)?e.material.map(C):C(e.material))});let z=-1;const g=k?.91:1.1;d.scale.setScalar(g);const T=new j().fromArray(d.userData.stern),M=d.children.filter(e=>e.userData.payload),R=new mt(16777215);b.add(d,R.root);const l=(i.seed^Math.imul(a+1,73244475))>>>0,y=_t(e=>Pt(p,t,l+Math.imul(e,2654435769)>>>0,a,u,v,k,i)),F=new j,B=new j;function c(e,x,G){const{mission:w,at:S}=y(e*.65),{journey:V,position:W}=w;if(d.visible=R.root.visible=S>=w.entry&&S<w.exit,!d.visible)return;for(const H of M)H.visible=w.load!=="empty";d.position.copy(W(S)),B.copy(W(S+.07)).sub(W(S-.07)).normalize(),B.lengthSq()>0&&d.quaternion.setFromUnitVectors(At,B),F.copy(T).multiplyScalar(g).applyQuaternion(d.quaternion).add(d.position);const N=vt(V),O=S>=V.ftlStart&&S<N,E=ht(V,S,W,N),ee=-d.position.z,Q=G*x.projectionMatrix.elements[5]*g/(2*Math.max(x.near,ee)),_=K.smoothstep(S,w.entry,w.entry+1.2)*(1-K.smoothstep(S,w.exit-2,w.exit));if(_!==z){for(const[H,Z]of f)Z.opacity=H.opacity*_;z=_}const I=K.clamp(.3+Q*.085,.35,1)*_;R.setColor(gt[w.load]),R.update(F,E,x,G,O?yt(V,S):0,1,Q,d.quaternion,S,O,d.position,I)}function L(){R.dispose();for(const e of f.values())e.dispose()}return{draw:c,dispose:L}});return{group:b,draw(m,a,k){for(const U of D)U.draw(m,a,k)},dispose(){for(const m of D)m.dispose();b.clear()}}}function jt(n,t,i,o,v,u,p,b,s,h,D){const m=new le(Math.ceil(t.width/2),Math.ceil(t.height/2),{depthBuffer:!1,minFilter:we,magFilter:we,generateMipmaps:!1}),a=new ue(2,2),k=new ae({uniforms:{body:{value:t.depthTexture},rocks:{value:i.depthTexture}},depthTest:!1,depthWrite:!1,vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",fragmentShader:`varying vec2 vUv;uniform sampler2D body,rocks;
+      vec2 packDepth(float z){float w=floor(z*65535.+.5);return vec2(floor(w/256.),mod(w,256.))/255.;}
+      void main(){gl_FragColor=vec4(packDepth(texture2D(body,vUv).r),packDepth(texture2D(rocks,vUv).r));}`}),U=new re;U.add(new X(a,k));try{n.setRenderTarget(m),n.render(U,new he)}finally{n.setRenderTarget(null),a.dispose(),k.dispose()}const r=o.rings,d=o.data.appearance.rings,f=r?.material.uniforms.uRingMap.value.clone();f&&(f.needsUpdate=!0);const C=o.root.scale.x,z=new ve,g={dustColumn:{value:D},filmedDepth:{value:m.texture},plateShift:{value:z},bufferSize:{value:new $},shotLens:{value:new $(b*u/p,b)},ringPos:{value:o.root.position},ringNormal:{value:new j(0,1,0).applyQuaternion(o.tilt.quaternion)},bandMap:{value:f??m.texture},band:{value:new j((d?.innerRadius??0)*C,(d?.outerRadius??0)*C,d?.opacity??0)},clipDistance:{value:new $}},T=ge+`
+    uniform sampler2D filmedDepth,bandMap;
+    uniform vec4 plateShift;uniform vec2 bufferSize,shotLens,clipDistance;
+    uniform vec3 ringPos,ringNormal,band;
+    float unpackDepth(vec2 d){return dot(d,vec2(65280.,255.))/65535.;}
+    float foregroundTransmission(){
+      vec2 uv=gl_FragCoord.xy/bufferSize;
+      vec2 bodyUV=.5+(uv-.5-plateShift.xy)/${xt};
+      float z=min(unpackDepth(texture2D(filmedDepth,bodyUV).rg),unpackDepth(texture2D(filmedDepth,uv-plateShift.zw).ba));
+      if(gl_FragCoord.z>z+.000009)discard;
+      vec3 ray=vec3((2.*bodyUV-1.)*shotLens,-1.);
+      float cosAngle=dot(ray,ringNormal);
+      float shipDepth=clipDistance.x*clipDistance.y/(clipDistance.y-gl_FragCoord.z*(clipDistance.y-clipDistance.x));
+      float transmission=beltTransmission(uv-plateShift.zw,shipDepth);
+      if(band.z<=0.||abs(cosAngle)<.0001)return transmission;
+      float hit=dot(ringPos,ringNormal)/cosAngle;
+      if(hit<=0.||hit>=shipDepth)return transmission;
+      float u=(length(ray*hit-ringPos)-band.x)/(band.y-band.x);
+      if(u<=0.||u>=1.)return transmission;
+      float opticalDepth=1.55*texture2D(bandMap,vec2(u,.5)).a;
+      return transmission*(1.-band.z*(1.-exp(-opticalDepth/max(.13,abs(cosAngle)/length(ray)))));
+    }`;return{bind(M,R){g.clipDistance.value.set(R.near,R.far);const l=new Set;M.traverse(y=>{if(y instanceof X||y instanceof Ne)for(const F of Array.isArray(y.material)?y.material:[y.material])l.add(F)});for(const y of l){y.transparent=!0;const F=y.onBeforeCompile,B=y.customProgramCacheKey();y.customProgramCacheKey=()=>B+"/orbital-transmission",y.onBeforeCompile=function(c,L){F.call(this,c,L),Object.assign(c.uniforms,g),c.fragmentShader=T+`
+`+c.fragmentShader.replace(/void main\s*\(\s*\)\s*\{/,"void main(){float transmissionThroughRings=foregroundTransmission();").replace("#include <colorspace_fragment>",`#include <colorspace_fragment>
+ gl_FragColor.a *= transmissionThroughRings;`)},y.needsUpdate=!0}n.getDrawingBufferSize(g.bufferSize.value)},move(M,R){const l=v*(1/ce-1/s),y=v*(1/ce-1/h);z.set(M*l/u,R*l/p,M*y/u,R*y/p)},dispose(){f?.dispose(),m.dispose()}}}async function Ht(n,t,i,o,v){const u=[],p=[],b=()=>{for(;p.length;)p.pop()()},s=()=>{for(b();u.length;)u.pop()()};v.addEventListener("abort",s,{once:!0});function h(D,m,a=u){return v.aborted&&(m(D),v.throwIfAborted()),a.push(()=>m(D)),D}try{const D=async(e,x=u)=>h(await Ue(e,v),te,x),m=new URL(St("assets/asteroids/belt-scans.glb"),new URL("../../",t)),[a,k,U]=await Promise.all([D(t),Pe(i,v).then(e=>h(e,te)),D(m.href,p)]);v.throwIfAborted();const r=h(new Oe({canvas:n,alpha:!0,antialias:!0,powerPreference:"high-performance"}),e=>{e.dispose(),e.forceContextLoss()});if(!r.extensions.has("EXT_color_buffer_float"))throw new Error("HDR color buffers are unavailable");r.shadowMap.autoUpdate=!1,r.shadowMap.type=Ze,r.toneMapping=$e,r.toneMappingExposure=1.03;const d=h(new re,e=>{e.remove(a),te(e)}),f=new Qe(40,1,1,550),C=new j,z=new j,g=new He(16777215,5.1);d.add(g),g.castShadow=!0,g.shadow.autoUpdate=!1,g.target=a,Object.assign(g.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:45}),g.shadow.camera.updateProjectionMatrix(),g.shadow.mapSize.set(1024,1024),g.shadow.normalBias=.007,u.push(()=>g.shadow.dispose()),a.traverse(e=>{e instanceof X&&(e.castShadow=!0,e.receiveShadow=!0)});for(const e of a.children)e.visible=[o.frame,o.emitter,o.service].includes(e.userData.choice);a.rotation.set(o.pitch,o.yaw,o.roll,"ZXY"),d.add(a);const T=h(new re,te,p),M=h(Ct(r,o),e=>{T.remove(e.group),e.dispose()},p);T.add(M.group),g.color.copy(M.starlight);const R=h(new it,e=>{T.remove(e.group,e.dust),e.dispose()},p);R.group.rotation.y=o.orbit.node,T.add(R.group,R.dust);const l=_e(o,U,M.noise,z,M.starlight);d.add(l.group);const y=h(new le(1,1,{type:fe,samples:Math.min(2,r.capabilities.maxSamples),depthTexture:new be(1,1)}),e=>e.dispose(),p),F=h(new re,te,p),B=new he,c=Tt(y,f.near,f.far,13);F.add(new X(new ue(2,2),c)),p.push(()=>{d.remove(l.group),te(l.group),l.dispose()});async function L({width:e,height:x,density:G}){f.aspect=e/x;const w=Ae(o,f.aspect),S=w.lens;f.fov=K.radToDeg(2*Math.atan(S)),f.updateProjectionMatrix(),a.position.copy(w.gate),a.scale.setScalar(w.gateRadius),c.uniforms.focus.value=w.gateDepth,z.copy(w.light),C.copy(z).multiplyScalar(320),g.position.copy(z).multiplyScalar(22).add(a.position),qe(a,w.planet,w.planetaryRadius,z,o.solarRadius),T.background=M.layout(w,C,f,e,x),T.backgroundIntensity=2.15;const V=l.layout(w,f.aspect,r),W=h(zt(r,V,S,f.aspect,M.noise,w.gateDepth+5),_=>_.dispose());c.uniforms.dustColumn.value=W.texture,c.uniforms.shotLens.value.set(S*f.aspect,S),c.uniforms.sun.value.copy(z);const N=Math.min(G,2,Math.sqrt(63e5/(e*x))),O=Math.max(1,Math.round(e*N)),E=Math.max(1,Math.round(x*N));r.setSize(O,E,!1),R.update(f,-w.planet.z,N,x/(2*S),!0),y.setSize(O,E),c.uniforms.pixel.value.set(1/O,1/E),r.setClearColor(0,0);const ee=[];async function Q(_){const I=await createImageBitmap(n);ee.push({bitmap:I,depth:_}),v.throwIfAborted()}try{let _=function(q){const{x:pe,y:de}=wt(q*1e3);P.position.set(pe,de,0),P.updateMatrixWorld(),P.projectionMatrix.copy(ie),P.projectionMatrix.elements[8]-=2*pe*Z/(ce*e),P.projectionMatrix.elements[9]-=2*de*Z/(ce*x),P.projectionMatrixInverse.copy(P.projectionMatrix).invert(),Y.move(pe,de),oe.clock.value=q,J.draw(q,P,x),r.render(d,P)};r.setRenderTarget(y),r.render(T,f),Ft(c,f,C,o.solarRadius),r.setRenderTarget(null),r.render(F,B),await Q(-w.planet.z),a.visible=!1,l.group.visible=!0;const I=h(new le(O,E,{type:fe,samples:Math.min(2,r.capabilities.maxSamples),depthTexture:new be(O,E)}),q=>q.dispose(),p);r.setRenderTarget(I),r.render(d,f);const H=Rt(I,y,W.texture,f.near,f.far,z,S,f.aspect);F.children[0].material=H,c.dispose(),r.setRenderTarget(null),r.render(F,B),await Q(V.depth);const Z=x/(2*S),Y=h(jt(r,y,I,M.planet,Z,e,x,S,-w.planet.z,V.depth,W.texture),q=>q.dispose());M.star.visible=!1,u.push(Mt(r,T,a,w.gate,null,f.near,f.far));const se=M.noise.clone();se.needsUpdate=!0;const oe=h(je(r,o,w,f.aspect,U,se,M.starlight),q=>q.dispose());b(),d.add(oe.group);const A=Math.min(N,1.5,Math.sqrt(37e5/(e*x)));A<N&&r.setSize(Math.round(e*A),Math.round(x*A),!1);const J=h(qt(M.world,M.home,o,k,w,f.aspect),q=>{d.remove(q.group),q.dispose()});d.add(J.group);const P=f.clone(),ie=P.projectionMatrix.clone();a.visible=!0,h(Xe(a,d),q=>q.dispose()),r.shadowMap.enabled=!0,r.shadowMap.needsUpdate=!0,g.shadow.needsUpdate=!0,Y.bind(J.group,P),Y.bind(oe.group,P);const Te={width:e,height:x,focal:Z,layers:ee};return _(0),{film:Te,draw:_}}catch(_){for(const I of ee)I.bitmap.close();throw _}}return L}catch(D){throw s(),D}}export{Ht as showShot};
