@@ -28,8 +28,8 @@
       "shippedVertices": 30,
       "shippedTriangles": 56,
       "cinematicTriangles": {
-        "near": 384,
-        "middle": 112
+        "near": 1440,
+        "middle": 320
       }
     },
     {
@@ -41,8 +41,8 @@
       "shippedVertices": 34,
       "shippedTriangles": 64,
       "cinematicTriangles": {
-        "near": 384,
-        "middle": 112
+        "near": 1440,
+        "middle": 320
       }
     },
     {
@@ -54,8 +54,8 @@
       "shippedVertices": 31,
       "shippedTriangles": 58,
       "cinematicTriangles": {
-        "near": 384,
-        "middle": 112
+        "near": 1440,
+        "middle": 320
       }
     },
     {
@@ -67,8 +67,8 @@
       "shippedVertices": 37,
       "shippedTriangles": 70,
       "cinematicTriangles": {
-        "near": 384,
-        "middle": 112
+        "near": 1440,
+        "middle": 320
       }
     },
     {
@@ -80,8 +80,8 @@
       "shippedVertices": 33,
       "shippedTriangles": 62,
       "cinematicTriangles": {
-        "near": 384,
-        "middle": 112
+        "near": 1440,
+        "middle": 320
       }
     }
   ]
