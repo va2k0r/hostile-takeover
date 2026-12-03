@@ -17,7 +17,7 @@
     "md5": "e7c48b8902b9ac9f31432136713476fe"
   },
   "subject": "Fragments of the NWA 869 ordinary chondrite (L3–6), produced by a hypervelocity impact and scanned by X-ray microtomography.",
-  "adaptation": "Five shapes with different proportions selected from the 386 published L01 fragments. Simplified with meshoptimizer, centered at each mesh volume centroid, normalized to unit circumradius about that centroid, positions rounded, and exported as indexed triangle meshes. The game's asteroid instances reuse these shape models at visual scales. Cinematic levels retain normals and hemispherical visibility from the original geometry and use procedural stone textures. Rebuild belt-scans.glb with node scripts/asteroids/prepare-scans.mjs L01.zip.",
+  "adaptation": "Five shapes with different proportions selected from the 386 published L01 fragments. Simplified with meshoptimizer, centered at each mesh volume centroid, normalized to unit circumradius about that centroid, positions rounded, and exported as indexed triangle meshes. The game's asteroid instances reuse these shape models at visual scales. Cinematic meshes use simplified fracture planes, normals calculated from each reduced mesh, and hemispherical visibility from the original scan. The material blends the face and vertex normals with a muted mineral palette. Rebuild belt-scans.glb with node scripts/asteroids/prepare-scans.mjs L01.zip.",
   "models": [
     {
       "name": "L01D192a",
@@ -28,8 +28,8 @@
       "shippedVertices": 30,
       "shippedTriangles": 56,
       "cinematicTriangles": {
-        "near": 6000,
-        "middle": 520
+        "near": 384,
+        "middle": 112
       }
     },
     {
@@ -41,8 +41,8 @@
       "shippedVertices": 34,
       "shippedTriangles": 64,
       "cinematicTriangles": {
-        "near": 6000,
-        "middle": 520
+        "near": 384,
+        "middle": 112
       }
     },
     {
@@ -54,8 +54,8 @@
       "shippedVertices": 31,
       "shippedTriangles": 58,
       "cinematicTriangles": {
-        "near": 6000,
-        "middle": 520
+        "near": 384,
+        "middle": 112
       }
     },
     {
@@ -67,8 +67,8 @@
       "shippedVertices": 37,
       "shippedTriangles": 70,
       "cinematicTriangles": {
-        "near": 6000,
-        "middle": 520
+        "near": 384,
+        "middle": 112
       }
     },
     {
@@ -80,8 +80,8 @@
       "shippedVertices": 33,
       "shippedTriangles": 62,
       "cinematicTriangles": {
-        "near": 6000,
-        "middle": 520
+        "near": 384,
+        "middle": 112
       }
     }
   ]
