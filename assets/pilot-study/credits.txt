@@ -1,0 +1,10 @@
+Salvage Pilot / First Contact / Hostile Takeover
+
+Head geometry, skin colour, normal and specular maps adapted from Infinite, 3D Head Scan by Lee Perry-Smith / Infinite-Realities, based on a work at www.triplegangers.com.
+Creative Commons Attribution 3.0 Unported: https://creativecommons.org/licenses/by/3.0/
+Source files: https://github.com/mrdoob/three.js/tree/4500a366ccfd5a59aa2ed296c386fa42bb4edb8c/examples/models/gltf/LeePerrySmith
+Original licence: LeePerrySmith_License.txt in this directory.
+
+Study adaptations include portrait posing, orbital fittings, eyes, wardrobe and lighting. The orbital setting and pilot equipment were constructed for Hostile Takeover. An ImageGen concept was used as a wardrobe and composition reference.
+The source scan was subdivided and displaced using its original height map. Rebuild the base mesh with node scripts/prototypes/bake-pilot-head.mjs. The runtime pose shapes the head vault, bridge of the nose and native eyelids. The orbital background uses the game's Service Bay model.
+Pilot skin is an ImageGen retouch of the licensed colour map. The material swatches for the canvas, harness and gloves were generated for this study.

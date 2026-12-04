@@ -1,0 +1,5 @@
+First Contact / Body plans / Hostile Takeover
+
+Procedural anatomy, orbit-facing eyes, mounting hardware and surface geometry created for Hostile Takeover. All specimens are generated locally from a body plan and seed. The backdrop uses the game's orbital shaders and Service Bay model.
+
+Four ImageGen material swatches depict weathered mineral shell, nacre, mantle tissue and laminated cuticle. Local contrast in each swatch provides its corresponding height map.

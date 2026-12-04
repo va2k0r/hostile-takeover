@@ -1,0 +1,9 @@
+First Contact / Hostile Takeover
+The original frontal plates and their three-quarter views in quarter/ were created with ImageGen: two individuals with paired cranial valves and one with overlapping segments. The scene uses the original Sterna vessel, the orbital planet shader and the Sub-FTL station from the game. Station model adapted from Gerardo Justel (re1monsen), CC BY 4.0. See ../../credits.html for the source and license.
+Relative depth was estimated offline from each cutout using Depth Anything V2 Small (Apache 2.0), ONNX export onnx-community/depth-anything-v2-small at revision 4472b7362082ad9968fee890ca0f1e5aca36b93d.
+https://huggingface.co/depth-anything/Depth-Anything-V2-Small
+https://huggingface.co/onnx-community/depth-anything-v2-small
+The surface texture packs relative depth, full-resolution cutout opacity and local highlight detail in RGB. The viewer downloads only the art and render maps. See scripts/prototypes/bake-contact-relief.py for the offline bake.
+
+The atelier uses registered anatomical and cranial states photographed as a whole with ImageGen. Three fitted garments share the same throat registration and material fields. See scripts/prototypes/bake-portrait-kit.py.
+The short russet pelt, nacre lamellae and smoky amber variants were authored from the three Sava material studies with ImageGen. Each has a separate integrated ocular layout. The depth and finish bake for these masters is in scripts/prototypes/bake-sensory-portraits.py.
