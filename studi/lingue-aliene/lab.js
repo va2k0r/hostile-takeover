@@ -83,7 +83,22 @@ function prepare() {
   el("end").textContent = formatted.format(samples.length / rate) + " s";
 }
 
+const performances = document.querySelectorAll("#scambi audio");
+function pausePerformances(except) {
+  for (const clip of performances) {
+    if (clip !== except && !clip.paused) clip.pause();
+  }
+}
+for (const clip of performances) {
+  clip.addEventListener("play", () => {
+    if (clip.paused) return;
+    stop();
+    pausePerformances(clip);
+  });
+}
+
 async function listen() {
+  pausePerformances();
   stop();
   const ticket = generation;
   try {
@@ -156,6 +171,9 @@ for (const button of document.querySelectorAll(".example")) {
   });
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stop();
+  if (document.hidden) {
+    stop();
+    pausePerformances();
+  }
 });
 prepare();

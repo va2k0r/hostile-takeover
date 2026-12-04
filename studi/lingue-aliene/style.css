@@ -445,3 +445,37 @@ footer {
     display: none;
   }
 }
+
+.scambi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+.scambi article {
+  border-top: 2px solid #7d9789;
+  padding-top: 13px;
+}
+.scambi audio {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.scambi p,
+.sessione {
+  color: var(--sub);
+  font-size: 0.94rem;
+}
+.sessione {
+  margin-top: 18px;
+  max-width: 82ch;
+}
+.sessione summary {
+  color: var(--mint);
+  cursor: pointer;
+}
+.sessione p {
+  margin-top: 12px;
+}
+.sessione ul {
+  padding-left: 1.2em;
+}
