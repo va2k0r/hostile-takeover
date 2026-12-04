@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101817" />
+    <title>Atlante dei linguaggi sonori · Hostile Takeover</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./lab.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="../../">Hostile Takeover</a>
+        <nav aria-label="Indice dello studio">
+          <a href="#ascolto">Ascolto</a><a href="#classi">Classi</a
+          ><a href="#campo">Ricerca</a><a href="#generazione">Generatore</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>Atlante dei linguaggi sonori</h1>
+        <p>
+          Un doppio colpo seguito da una pausa si riconosce anche quando a
+          produrlo è una membrana. Un solo timbro può suggerire un codice, un
+          duetto o un coro. Ascolta cosa succede cambiando una dimensione alla
+          volta.
+        </p>
+      </div>
+      <section class="bench" id="ascolto" aria-labelledby="titolo-banco">
+        <div class="bench-heading">
+          <h2 id="titolo-banco">Banco d’ascolto</h2>
+          <span id="take">Variante 1</span>
+        </div>
+        <noscript
+          >Per riprodurre le prove sintetiche abilita JavaScript. Le schede e i
+          riferimenti si possono leggere qui sotto.</noscript
+        >
+        <div class="bench-body">
+          <div class="controls">
+            <label for="material">Materia sonora</label>
+            <select id="material" aria-describedby="material-tip"></select>
+            <p class="hint" id="material-tip"></p>
+            <label for="form">Forma del segnale</label>
+            <select id="form" aria-describedby="form-tip"></select>
+            <p class="hint" id="form-tip"></p>
+          </div>
+          <figure class="display">
+            <div class="plot-title">
+              <figcaption>Spettrogramma</figcaption>
+              <span>Frequenza / tempo</span>
+            </div>
+            <div class="plot">
+              <div class="freq">
+                <span>6 kHz</span><span>1 kHz</span><span>100 Hz</span>
+              </div>
+              <div class="screen">
+                <canvas
+                  id="spectrum"
+                  width="360"
+                  height="96"
+                  role="img"
+                  aria-label="Andamento nel tempo delle frequenze della prova selezionata"
+                ></canvas
+                ><i class="needle" hidden></i>
+              </div>
+            </div>
+            <div class="times"><span>0 s</span><span id="end"></span></div>
+          </figure>
+        </div>
+        <div class="transport">
+          <button type="button" class="play" id="play">Ascolta</button>
+          <button type="button" id="next">Altra variante</button
+          ><button type="button" class="reset" id="reset" disabled>
+            Torna alla prima
+          </button>
+          <span
+            class="status"
+            id="status"
+            role="status"
+            aria-live="polite"
+          ></span>
+        </div>
+        <p class="bench-note">
+          Cambiando materia conservi la sequenza. «Altra variante» genera una
+          nuova esecuzione della stessa forma. Nel grafico le zone più luminose
+          indicano maggiore energia.
+        </p>
+      </section>
+      <section aria-labelledby="proposte">
+        <h2 id="proposte">Quattro incroci da sentire</h2>
+        <div class="picks">
+          <div>
+            <h3>Il doppio colpo</h3>
+            <p>
+              Due tocchi ravvicinati lasciano un vuoto. Quando il gruppo ritorna
+              il tempo si piega, ma l’attacco lo rende subito riconoscibile.
+            </p>
+            <button class="example" data-material="urto" data-form="coda">
+              Ascolta gli impulsi
+            </button>
+          </div>
+          <div>
+            <h3>Il duetto in un corpo</h3>
+            <p>
+              Una linea grave continua mentre un’altra entra, piega verso l’alto
+              e si ritira. L’orecchio può seguire separatamente i due gesti.
+            </p>
+            <button class="example" data-material="camera" data-form="doppia">
+              Ascolta le due linee
+            </button>
+          </div>
+          <div>
+            <h3>Il graffio intonato</h3>
+            <p>
+              All’inizio si distinguono i denti che sfregano. Al culmine del
+              gesto si stringono e affiora una nota ruvida, che torna a disfarsi
+              nella discesa.
+            </p>
+            <button class="example" data-material="attrito" data-form="profilo">
+              Ascolta l’attrito
+            </button>
+          </div>
+          <div>
+            <h3>Il coro di fruscii</h3>
+            <p>
+              Cinque soffi entrano sfalsati. Per un istante attaccano insieme e
+              sembrano un unico corpo, poi le code si separano. È la coincidenza
+              a fare effetto.
+            </p>
+            <button class="example" data-material="fruscio" data-form="coro">
+              Ascolta il coro
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="classi" aria-labelledby="titolo-classi">
+        <h2 id="titolo-classi">Le sette materie</h2>
+        <p class="lead">
+          Si classificano dal gesto che eccita il suono. La stessa lamella può
+          essere una parte anatomica o un pezzo lavorato. La colonna centrale è
+          ciò che dovrebbe sopravvivere a ogni variazione.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Materia</th>
+                <th>Firma da conservare</th>
+                <th>Variabile espressiva e limite</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Impulso secco</th>
+                <td>Fronte netto, breve risonanza dopo il contatto.</td>
+                <td>
+                  Variare distanza o forza dei colpi. Una pausa larga rende il
+                  gruppo leggibile anche a basso volume.
+                </td>
+              </tr>
+              <tr>
+                <th>Lamella risonante</th>
+                <td>
+                  Una vibrazione periodica si mantiene sotto la pressione, con
+                  un bordo ruvido.
+                </td>
+                <td>
+                  Variare apertura e instabilità. Troppo vibrato regolare la
+                  trasforma in uno strumento musicale.
+                </td>
+              </tr>
+              <tr>
+                <th>Attrito stridulato</th>
+                <td>
+                  Una serie di piccoli urti appartiene a un unico movimento di
+                  sfregamento.
+                </td>
+                <td>
+                  Variare velocità o lunghezza della corsa. Lasciare qualche
+                  dente distinguibile perché si senta il gesto.
+                </td>
+              </tr>
+              <tr>
+                <th>Membrana e cavità</th>
+                <td>
+                  Il suono si gonfia e il corpo gli dà un registro
+                  riconoscibile.
+                </td>
+                <td>
+                  Variare pressione e durata del rilascio. Una componente media
+                  conserva il gesto sui piccoli altoparlanti da scrivania.
+                </td>
+              </tr>
+              <tr>
+                <th>Fischio di getto</th>
+                <td>
+                  Un filo tonale continuo segue il profilo della pressione o
+                  dell’apertura.
+                </td>
+                <td>
+                  Variare l’escursione, il fiato e il portamento. Contenere le
+                  punte acute nelle ripetizioni frequenti.
+                </td>
+              </tr>
+              <tr>
+                <th>Tono elettronico</th>
+                <td>Attacco ripetibile e rapporti precisi tra componenti.</td>
+                <td>
+                  Variare la curva interna di un gesto o la sua risposta. La
+                  sola trasposizione di un bip dà poche sfumature.
+                </td>
+              </tr>
+              <tr>
+                <th>Rumore filtrato</th>
+                <td>
+                  La forma è data da dove si concentra un soffio a banda larga.
+                </td>
+                <td>
+                  Variare la banda e il grado di apertura. Articolare l’inizio
+                  affinché emerga dal rumore di fondo.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Sette modi di organizzare i segnali</h2>
+        <p class="lead">
+          Le prime quattro forme organizzano un gesto o una frase. Le altre tre
+          descrivono il rapporto fra più linee o turni. In un sistema maturo
+          possono convivere. Qui si possono ascoltare separatamente.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forma</th>
+                <th>Dove sta l’informazione</th>
+                <th>Prova di riconoscimento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Codice di durate</th>
+                <td>Rapporto tra corto e lungo, silenzio tra gruppi.</td>
+                <td>
+                  Accelerare tutta la frase insieme dovrebbe conservare i
+                  confini. Cambiare soltanto una durata può cambiare il gruppo.
+                </td>
+              </tr>
+              <tr>
+                <th>Gruppo di impulsi</th>
+                <td>Numero, accento e distanze relative tra attacchi brevi.</td>
+                <td>
+                  Nel banco sopravvive il doppio attacco dopo una lieve
+                  dilatazione. Una chiusura occasionale arricchisce la seconda
+                  emissione.
+                </td>
+              </tr>
+              <tr>
+                <th>Profilo melodico</th>
+                <td>Salita, culmine, discesa e loro ordine.</td>
+                <td>
+                  Lo stesso arco resta riconoscibile trasposto o eseguito con
+                  attacchi diversi.
+                </td>
+              </tr>
+              <tr>
+                <th>Coppie di bande</th>
+                <td>
+                  Due componenti distinte occupano intervalli di frequenza nello
+                  stesso istante.
+                </td>
+                <td>
+                  Fra coppie successive si può seguire la componente che resta
+                  ferma. È la più leggibile sul tono elettronico.
+                </td>
+              </tr>
+              <tr>
+                <th>Due linee indipendenti</th>
+                <td>
+                  Ciascuna linea ha il proprio ritmo e profilo, anche durante
+                  una sovrapposizione.
+                </td>
+                <td>
+                  L’attacco e la flessione di una linea possono avvenire mentre
+                  l’altra tiene. Separarle per registro aiuta l’orecchio.
+                </td>
+              </tr>
+              <tr>
+                <th>Chiamata e risposta</th>
+                <td>
+                  Alternanza, latenza e frammento ripreso dal secondo turno.
+                </td>
+                <td>
+                  Si sente il passaggio di turno anche con due emettitori dello
+                  stesso timbro. Un’eco identica è più ambigua.
+                </td>
+              </tr>
+              <tr>
+                <th>Sincronia collettiva</th>
+                <td>
+                  Dispersione degli attacchi e istante di convergenza di un
+                  gruppo.
+                </td>
+                <td>
+                  Il gruppo diventa distinguibile quando si sente sia la fase
+                  sparsa sia quella unita. Congelarlo all’unisono cancella
+                  l’effetto.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aside">
+          I 49 incroci sono confronti d’ascolto. Alcuni mettono in luce un
+          limite interessante. Un colpo secco deve diventare un rullo per tenere
+          una linea, mentre le coppie di frequenze si confondono più facilmente
+          nel fruscio. Sono differenze utili per scegliere le future famiglie.
+        </p>
+      </section>
+      <section id="campo" aria-labelledby="titolo-campo">
+        <h2 id="titolo-campo">Taccuino di ricerca</h2>
+        <p class="lead">
+          Questi riferimenti documentano meccanismi, registrazioni e
+          comportamenti. Le frasi del banco sono sintesi originali. Le
+          applicazioni a un linguaggio di gioco sono proposte di design.
+        </p>
+        <div class="field">
+          <article>
+            <h3>Dal telegrafo al dialogo fra macchine</h3>
+            <p>
+              Nel Morse internazionale il tratto dura tre punti. Le pause di
+              una, tre e sette unità distinguono gli elementi, le lettere e le
+              parole. Nel sistema telefonico multifrequenza una cifra è
+              identificata da due frequenze simultanee. La procedura V.8
+              aggiunge una dimensione ancora diversa, perché due apparati si
+              scambiano informazioni prima di stabilire come comunicare. Per il
+              generatore ne ricaviamo tre scelte indipendenti, dalla durata alla
+              combinazione spettrale fino all’ordine dei turni.
+            </p>
+            <p class="refs">
+              <a href="https://www.itu.int/rec/R-REC-M.1677-1-200910-I"
+                >ITU · Morse</a
+              ><a href="https://www.itu.int/rec/T-REC-Q.23-198811-I/en"
+                >ITU · Q.23</a
+              ><a href="https://www.itu.int/rec/T-REC-V.8/en">ITU · V.8</a>
+            </p>
+            <button
+              class="example"
+              data-material="circuito"
+              data-form="spettro"
+            >
+              Prova le coppie elettroniche
+            </button>
+          </article>
+          <article>
+            <h3>Un circuito con intenzione</h3>
+            <p>
+              Per R2-D2, Ben Burtt combinò gesti vocali eseguiti da lui e
+              sintetizzatore. L’idea trasferibile è la recitazione del
+              movimento. Un oscillatore può esitare, trattenere una nota e
+              chiuderla con decisione. Per HT inizierei dallo stesso gesto su
+              tre materiali originali, lasciando a ciascuno il proprio attacco.
+            </p>
+            <p class="refs">
+              <a
+                href="https://www.starwars.com/news/5-iconic-star-wars-sound-effects-and-how-they-were-made-starwars-com"
+                >Lucasfilm · come nasce il suono di R2-D2</a
+              >
+            </p>
+          </article>
+          <article>
+            <h3>Click con ritmo e inflessione</h3>
+            <p>
+              Nelle code sociali dei capodogli dei Caraibi orientali, i
+              ricercatori hanno distinto ritmo, tempo, piccoli allungamenti
+              locali e ornamenti terminali. Questo repertorio sociale offre un
+              modello diverso dai click di ecolocalizzazione. Nel banco, due
+              colpi e una pausa sopravvivono ai cambi di esecuzione. Il
+              significato di una frase sintetica rimane una scelta di design.
+            </p>
+            <p class="refs">
+              <a href="https://doi.org/10.1038/s41467-024-47221-8"
+                >Sharma e colleghi · vocalizzazioni dei capodogli</a
+              >
+            </p>
+          </article>
+          <article>
+            <h3>Una firma si può fischiare</h3>
+            <p>
+              Nei tursiopi, il contorno appreso del fischio firma può
+              identificare un individuo. Esperimenti di riproduzione mostrano
+              risposte al proprio fischio copiato. È un buon modello per una
+              sagoma sonora riconoscibile anche con un altro timbro. Nel gioco
+              proverei a far riconoscere una firma dopo averne spostato tutto il
+              registro.
+            </p>
+            <p class="refs">
+              <a href="https://doi.org/10.1073/pnas.1304459110"
+                >King e Janik · esperimenti sui fischi firma</a
+              >
+            </p>
+          </article>
+          <article>
+            <h3>Cantare sott’acqua</h3>
+            <p>
+              Nella megattera unità brevi si susseguono in frasi che si ripetono
+              e formano temi. Per un gioco interessa la memoria della forma
+              anche dopo un’interruzione. Le registrazioni antartiche delle
+              foche di Weddell offrono invece gesti che sembrano quasi
+              elettronici, con lunghi scivolamenti di frequenza. In una frase
+              breve terrei un solo scivolamento ben leggibile.
+            </p>
+            <p class="refs">
+              <a href="https://whaletrust.org/humpback-whale-song/"
+                >Whale Trust · ascolta il canto</a
+              ><a href="https://www.antarctica.gov.au/news/galleries/sounds/"
+                >Australian Antarctic Program · ascolta le foche</a
+              >
+            </p>
+          </article>
+          <article>
+            <h3>Il motore grave di un pesce</h3>
+            <p>
+              Il pesce rospo <i>Porichthys notatus</i> produce grugniti, ringhi
+              e ronzii prolungati con un apparato sonoro associato alla vescica
+              natatoria. La sorpresa è il passaggio da colpi a un suono
+              sostenuto tramite la stessa anatomia. Una cavità di gioco potrebbe
+              produrre entrambi, conservando il colore di risonanza in ogni
+              registro.
+            </p>
+            <p class="refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/24737759/"
+                >Studio sperimentale · repertorio di Porichthys</a
+              ><a
+                href="https://news.cornell.edu/stories/2024/01/chatty-midshipman-fish-midbrain-awakens-gift-gab"
+                >Cornell · apparato sonoro</a
+              >
+            </p>
+          </article>
+          <article>
+            <h3>Una gola bifonica, un’ala che suona</h3>
+            <p>
+              Il tordo dei boschi (<i>Hylocichla mustelina</i>) può emettere due
+              note contemporaneamente. Il manachino aliclavato (<i
+                >Machaeropterus deliciosus</i
+              >) produce invece un tono con penne alari specializzate. Il primo
+              suggerisce due profili indipendenti dentro un solo gesto. Il
+              secondo permette di immaginare una voce intonata anche dove un
+              portrait mostra soltanto superfici articolate.
+            </p>
+            <p class="refs">
+              <a
+                href="https://www.birds.cornell.edu/landtrust/wood-thrush-woth/"
+                >Cornell Lab · ascolta il tordo</a
+              ><a href="https://www.youtube.com/watch?v=tSHjhCN6NC0"
+                >Cornell Lab · ascolta le ali del manachino</a
+              >
+              <a
+                href="https://news.cornell.edu/stories/2009/11/south-american-bird-woos-mate-resonating-feathers"
+                >Cornell · meccanica delle penne</a
+              >
+            </p>
+          </article>
+          <article>
+            <h3>Insetti, steli e membrane</h3>
+            <p>
+              I membracidi si scambiano vibrazioni attraverso la pianta. Una
+              registrazione a contatto rivela canti difficili da intuire
+              guardando l’animale. Nelle cicale il timballo si deforma
+              rapidamente e genera impulsi. Per ogni portrait possiamo quindi
+              chiederci quale parte metta in moto il segnale e quale mezzo lo
+              porti al ricevitore.
+            </p>
+            <p class="refs">
+              <a href="https://showme.missouri.edu/2024/hidden-music/"
+                >Cocroft · musica nascosta negli steli</a
+              ><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12638954/"
+                >Studio sperimentale · timballo delle cicale</a
+              >
+            </p>
+          </article>
+          <article>
+            <h3>Una sillaba che ammette un’aggiunta</h3>
+            <p>
+              La rana túngara emette un richiamo con una componente discendente,
+              il <i>whine</i>, cui possono seguire brevi <i>chucks</i>. Gli
+              esperimenti sull’ordine temporale mostrano quanto conti la
+              disposizione dei componenti. Per il gioco suggerisce una
+              variazione economica in cui il gesto portante mantiene la sua
+              identità e una breve appendice cambia la chiusura.
+            </p>
+            <p class="refs">
+              <a
+                href="https://sites.utexas.edu/the-ryan-lab/wp-content/uploads/sites/5921/2025/01/1999AnBeh58-841.pdf"
+                >Ryan Lab · esperimenti sul richiamo, PDF</a
+              >
+            </p>
+          </article>
+          <article>
+            <h3>Quando cambia il mezzo</h3>
+            <p>
+              Le lucciole <i>Photinus carolinus</i> coordinano lampi in sciami.
+              Alcuni pesci elettrici comunicano attraverso sequenze di scariche.
+              Questi riferimenti suggeriscono un interprete strumentale che
+              renda udibile il tempo di segnali ottici o elettrici. La NASA
+              offre un esempio concreto di conversione di onde di plasma in un
+              segnale udibile. Nello studio il coro traduce soltanto il
+              principio della sincronia.
+            </p>
+            <p class="refs">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/34233879/"
+                >Studio sul campo · sciami luminosi</a
+              ><a href="https://pubmed.ncbi.nlm.nih.gov/3567540/"
+                >Studio sperimentale · pesci elettrici</a
+              ><a
+                href="https://science.nasa.gov/resource/sound-of-saturn-radio-emissions-of-the-planet-and-enceladus/"
+                >NASA · ascolta la conversione di Cassini</a
+              >
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="generazione" aria-labelledby="titolo-generazione">
+        <h2 id="titolo-generazione">Come procedere con il generatore</h2>
+        <div class="method">
+          <article>
+            <h3>Partire dalla fisica del portrait</h3>
+            <p>
+              Nel lavoro anatomico dei portrait tornano giunti, gusci
+              segmentati, sacche in pressione, lamelle, elementi ottici e
+              innesti. Annoterei per ciascun modello le parti mobili
+              osservabili, il numero plausibile di sorgenti controllabili e il
+              possibile mezzo di trasmissione. Due superfici che scorrono
+              rendono plausibile l’attrito. Una sacca rende plausibile il
+              gonfiarsi di un tono. Una lente visibile, da sola, lascia aperta
+              la scelta dell’emettitore. Per forme elettriche, luminose o a
+              contatto si può esplicitare la presenza di un ricevitore che le
+              renda udibili.
+            </p>
+          </article>
+          <article>
+            <h3>Tenere una firma, variare un gesto</h3>
+            <p>
+              Alla futura classe assegnerei un meccanismo e una regola
+              riconoscibile, per esempio attrito e doppio attacco. Il gruppo può
+              condividere quella regola e differire nella cadenza. Il singolo
+              emettitore mantiene registro e risonanza. A ogni frase cambiano i
+              dettagli di esecuzione, scegliendone inizialmente uno o due fra
+              durata della pausa, portamento e ornamento. Un seme stabile per
+              gruppo e individuo permette di ritrovarli in un salvataggio,
+              mentre un contatore delle emissioni diversifica le frasi.
+            </p>
+          </article>
+          <article>
+            <h3>Distinguere firma, stato e messaggio</h3>
+            <p>
+              Una firma risponde a «chi emette?». Un segnale graduale può
+              esprimere «quanto è teso?» attraverso pressione o densità. Un
+              codice discreto può distinguere due messaggi anche con lo stesso
+              stato emotivo, per esempio invertendo due gruppi. Un protocollo
+              aggiunge l’attesa di una risposta. Lo stesso segnale può assolvere
+              più funzioni, ma il primo test dovrebbe chiedere all’ascoltatore
+              un solo confronto alla volta.
+            </p>
+          </article>
+          <article>
+            <h3>Decidere cosa porta il significato</h3>
+            <p>
+              Se una coppia di bande distingue due unità, una variazione emotiva
+              deve rispettarne i rapporti. Se l’identità è nel profilo, invece,
+              la frequenza assoluta può muoversi. Per simulare urgenza proverei
+              prima ad accorciare l’attesa di risposta o rendere più netto
+              l’attacco. A velocità di gioco elevate si possono diradare le
+              emissioni duplicate e conservare la durata reale della frase.
+              Lessico, traduzione e attribuzioni narrative restano una fase
+              successiva.
+            </p>
+          </article>
+          <article>
+            <h3>Provare il riconoscimento a orecchio</h3>
+            <p>
+              Per il primo test desktop coinvolgerei 8 ascoltatori, a livello
+              comparabile, prima in quiete e poi con musica ed effetti di HT.
+              Far sentire due esempi A e B e poi una terza frase inedita.
+              Chiedere a quale famiglia appartiene e quale indizio ha guidato la
+              scelta. Ripetere una volta cambiando solo la materia, una volta
+              cambiando solo la forma, bilanciando l’ordine. Un primo obiettivo
+              progettuale è almeno il 75% di risposte corrette sulle coppie
+              prioritarie, contro il 50% del caso. Dopo dieci ripetizioni
+              raccogliere anche un giudizio di affaticamento. Sono criteri da
+              provare con i giocatori.
+            </p>
+          </article>
+          <article>
+            <h3>Mantenere l’audio indipendente</h3>
+            <p>
+              Il futuro modulo riceverebbe un identificativo stabile
+              dell’emettitore, il profilo sonoro e una richiesta astratta di
+              emissione. Decide localmente quando articolare, respirare o
+              chiudere. In questo modo lo stesso profilo si può ascoltare nel
+              laboratorio o nella scena di gioco e si può regolare la sua
+              presenza nel mix con musica, effetti e assistente.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <span>Hostile Takeover · Ricerca audio</span
+        ><a href="#ascolto">Torna al banco d’ascolto ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
