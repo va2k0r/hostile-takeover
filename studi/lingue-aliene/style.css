@@ -446,6 +446,9 @@ footer {
   }
 }
 
+#scambi > details + h2 {
+  margin-top: 40px;
+}
 .scambi {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
