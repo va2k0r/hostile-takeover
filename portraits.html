@@ -6,18 +6,18 @@
     <meta name="theme-color" content="#101619" />
     <link rel="icon" href="./icon.svg" />
     <title>First Contact · Hostile Takeover</title>
-    <script type="module" crossorigin src="./assets/portraits-zIQDg3JU.js"></script>
+    <script type="module" crossorigin src="./assets/portraits-DyCw44nR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-Bp1qk1QN.js">
-    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-BxeWmuFu.js">
-    <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-Dkjzm_8Z.js">
-    <link rel="modulepreload" crossorigin href="./assets/modelUrl-QWKM444p.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-Bk-b_roT.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CFcm6f-R.js">
+    <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-J3xmj9z3.js">
     <link rel="modulepreload" crossorigin href="./assets/random-fbURcrJ2.js">
+    <link rel="modulepreload" crossorigin href="./assets/context-light-5aKFEw1l.js">
+    <link rel="modulepreload" crossorigin href="./assets/modelUrl-BQGy3sGN.js">
     <link rel="modulepreload" crossorigin href="./assets/schema-D5vUNMhH.js">
     <link rel="modulepreload" crossorigin href="./assets/factions-B1_rGGfD.js">
-    <link rel="modulepreload" crossorigin href="./assets/context-light-BOYsJ29J.js">
-    <link rel="modulepreload" crossorigin href="./assets/observatories-B7_u9INT.js">
-    <link rel="stylesheet" crossorigin href="./assets/portraits-B3iQLyu4.css">
+    <link rel="modulepreload" crossorigin href="./assets/observatories-yZoquwDP.js">
+    <link rel="stylesheet" crossorigin href="./assets/portraits-BT-SGHqe.css">
   </head>
   <body>
     <main class="contact-room">
@@ -31,7 +31,7 @@
       <section
         class="contact-screen"
         tabindex="0"
-        aria-label="Orbital portrait. Move the mouse or use the arrow keys to shift the viewpoint."
+        aria-label="Orbital portrait. Drag with either mouse button or use the arrow keys to turn the portrait."
       >
         <div id="view"></div>
         <div class="contact-caption">
@@ -42,22 +42,19 @@
         <p id="loading" role="status">Opening the channel…</p>
       </section>
       <div class="contact-tools">
-        <div role="group" aria-label="Choose a portrait" id="sitters"></div>
+        <div role="group" aria-label="Choose a portrait" id="sitters">
+          <select id="portrait-family" aria-label="Portrait family"></select>
+        </div>
         <div role="group" aria-label="Portrait surface" id="surfaces">
           <button type="button" data-surface="smooth">Smooth</button>
           <button type="button" data-surface="fine">1 px voxels</button>
           <button type="button" data-surface="medium">3 px voxels</button>
           <button type="button" data-surface="cut">8 px voxels</button>
         </div>
+        <div id="portrait-dress" class="light-tools" role="group" aria-label="Attire" hidden></div>
         <div class="light-tools">
           <label>Habitat
             <select id="portrait-habitat"></select>
-          </label>
-          <label>Lining
-            <select id="portrait-lining"></select>
-          </label>
-          <label>Sensory layer
-            <select id="inner-layer"></select>
           </label>
           <label>Faction colour
             <select id="portrait-palette">
@@ -73,28 +70,13 @@
           ><button type="button" id="reset-view">Centre view</button>
         </div>
       </div>
-      <div
-        id="kit-controls"
-        role="group"
-        aria-label="Portrait assembly"
-        hidden
-      ></div>
-      <div id="fitting-controls" role="group" aria-label="Portrait fittings" hidden>
-        <label>Headwear <select id="portrait-crown"></select></label>
-        <label>Neckwear <select id="portrait-collar"></select></label>
-      </div>
       <footer>
         <span
-          >Move the mouse or use the arrow keys to shift your view. Press V in the viewport to compare surfaces.</span
+          >Drag with either mouse button or use the arrow keys to turn the portrait. Press V in the viewport to compare surfaces.</span
         >
         <nav>
           <a id="galaxy-preview" href="./?view=galaxy-contact">Galaxy preview ↗</a> ·
-          <a id="layers-link" href="./portraits.html?layers=1&portrait=fibroso&lining=pile&core=twinned">Layer studies ↗</a> ·
-          <a id="anatomy-link" href="./portraits.html?anatomy=1&portrait=aerostato">Anatomy studies ↗</a> ·
-          <a id="atelier-link" href="./portraits.html?atelier=1"
-            >Portrait atelier ↗</a
-          >
-          · <a href="./portrait-archetypes.html">3D studies ↗</a>
+          <a href="./portrait-archetypes.html">3D studies ↗</a>
         </nav>
       </footer>
     </main>
