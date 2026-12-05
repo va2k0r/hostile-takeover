@@ -9,6 +9,7 @@
   "ftlBuilderCostMultiplier": 2,
   "firstEconomyKitFunding": 0.75,
   "constructionTiers": "component-kits",
+  "plasmaFighterScramblers": true,
   "capitalShieldHP": 1680,
   "kineticShield": { "capacity": 3000, "repairSeconds": 180, "deflectors": 3, "settlingSeconds": 6, "dockFitting": true },
   "capitalMissileVsArtillery": 0.34,
