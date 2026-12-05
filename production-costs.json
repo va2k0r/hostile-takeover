@@ -10,6 +10,8 @@
   "firstEconomyKitFunding": 0.75,
   "constructionTiers": "material-cost",
   "capitalShieldHP": 1680,
+  "kineticShield": { "capacity": 3000, "repairSeconds": 180, "deflectors": 3, "settlingSeconds": 6 },
+  "capitalMissileVsArtillery": 0.34,
   "minArtilleryExtractors": 2,
   "siegeEconomy": { "fissilesPerMissile": 36, "scrambler": { "crystalsPerMissile": 36, "defenseSeconds": 20 } },
   "fighter": { "Metals": 15, "Volatiles": 20 },
