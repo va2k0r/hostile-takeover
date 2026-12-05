@@ -1,7 +1,7 @@
 {
   "schemaVersion": 5,
   "fleetScale": 1,
-  "description": "Each Shipyard supports 10 Fighters and one active Capital. Each settled system shares one 180-unit FTL freighter per industrial faction. It can use the full hold in either direction. One unit of any material or finished product takes one unit of space. The Artillery reload price is a minimum. Sustained fire at full cadence also requires the output of two dedicated Extractors.",
+  "description": "Each Shipyard supports 10 Fighters and one active Capital. Each settled system shares one 180-unit FTL freighter per industrial faction. It can use the full hold in either direction. One unit of any material or finished product takes one unit of space. The Artillery reload price is a minimum. Sustained fire at full cadence also requires the output of two dedicated Extractors. A Shield Generator consumes Crystals for each interception. One dedicated Harvester per attacking Extractor sustains the field.",
   "unitFreight": true,
   "systemFreight": true,
   "cycleSeconds": 5,
