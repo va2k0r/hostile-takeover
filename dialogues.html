@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11191d" />
+    <link rel="icon" href="./icon.svg" />
+    <title>Fazioni e dialoghi · Hostile Takeover</title>
+    <script type="module" crossorigin src="./assets/dialogues-XO02ldNT.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/random-fbURcrJ2.js">
+    <link rel="modulepreload" crossorigin href="./assets/schema-CS1Cgtba.js">
+    <link rel="modulepreload" crossorigin href="./assets/identity-vuRwSA0q.js">
+    <link rel="modulepreload" crossorigin href="./assets/content-CsxA-Sy_.js">
+    <link rel="modulepreload" crossorigin href="./assets/fieldGuide-k8Ff1-aT.js">
+    <link rel="stylesheet" crossorigin href="./assets/dialogues-BZhgoAkn.css">
+  </head>
+  <body>
+    <header>
+      <a href="./"><img src="./icon.svg" alt="" />Hostile Takeover</a>
+      <nav>
+        <a href="./portraits.html">Studio ritratti</a
+        ><a href="./factions.html">Fleet workshop</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Fazioni e dialoghi</h1>
+      <p>
+        Apri una categoria per leggere i testi in inglese e approvare o scartare
+        ogni voce.
+      </p>
+      <table class="families">
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Chi incontri</th>
+            <th>Cosa puoi leggere</th>
+          </tr>
+        </thead>
+        <tbody id="families"></tbody>
+      </table>
+      <details class="combinations">
+        <summary>Come si combinano i dialoghi?</summary>
+        <div id="combinations"></div>
+      </details>
+      <button
+        class="shared"
+        data-family="shared"
+        aria-expanded="false"
+        aria-controls="editor"
+      >
+        Radio operativa e ordini · archivio comune
+      </button>
+      <section id="editor" hidden aria-labelledby="family-title">
+        <h2 id="family-title" tabindex="-1"></h2>
+        <p>
+          Le voci da valutare e quelle approvate possono comparire. Scarta una
+          voce per escluderla ovunque ricorra. Nei rapporti radio, {1} e {2}
+          indicano dati della partita.
+        </p>
+        <div class="filters">
+          <label
+            >Cerca<input
+              type="search"
+              id="search"
+              placeholder="Testo, governo o situazione"
+          /></label>
+          <label>Contesto<select id="channel"></select></label>
+          <label
+            >Tipo<select id="kind">
+              <option value="">Nomi e frasi</option>
+              <option value="name">Nomi</option>
+              <option value="phrase">Frasi</option>
+            </select></label
+          >
+          <label
+            >Decisione<select id="decision">
+              <option value="">Tutte</option>
+              <option value="pending">Da valutare</option>
+              <option value="approved">Approvate</option>
+              <option value="rejected">Scartate</option>
+            </select></label
+          >
+        </div>
+        <div class="pages">
+          <span id="matches" aria-live="polite"></span
+          ><button id="prev">Indietro</button><button id="next">Avanti</button>
+        </div>
+        <table class="entries">
+          <thead>
+            <tr>
+              <th>Nome o frase</th>
+              <th>Decisione</th>
+            </tr>
+          </thead>
+          <tbody id="entries"></tbody>
+        </table>
+      </section>
+      <footer>
+        <span
+          >Le decisioni si salvano in questo browser. Riapri la partita per
+          applicarle anche ai nomi sulla mappa.</span
+        ><button id="export">Esporta decisioni</button
+        ><button id="import">Importa decisioni</button
+        ><input id="file" type="file" accept=".json,application/json" hidden />
+      </footer>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>
