@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101616">
+  <title>Segugio I · Confronto scafi · Hostile Takeover</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="./assets/preload-helper-PPVm8Dsz.js"></script>
+  <script type="module" crossorigin src="./assets/three-yVuF7QFE.js"></script>
+  <script type="module" crossorigin src="./assets/studio-BJVkhi7H.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/studio-CPxgg8ce.css">
+</head>
+<body>
+  <main class="comparison">
+    <header><a href="./models.html?study=flight&amp;role=fighter&amp;fleet=player&amp;form=0">‹ Flight line</a><span>Hostile Takeover</span><a href="./ship-voxel.html">Studio Morsa ›</a></header>
+    <div class="pair-heading"><div><p>Caccia · Configurazione I</p><h1>Segugio</h1></div><span>Confronto a camere sincronizzate</span></div>
+    <section class="frame" aria-label="Confronto fra i due modelli del Segugio">
+      <div id="view" data-pair tabindex="0" role="region" aria-label="Trascina su una delle due navi per ruotarle insieme. Usa la rotella per lo zoom, oppure le frecce e i tasti più o meno."></div>
+      <div class="dividing-line" aria-hidden="true"></div>
+      <div class="panel-tag original"><h2>Modello di gioco</h2><p>Mesh e materiali originali</p></div>
+      <div class="panel-tag rebuilt"><h2>Ricostruzione voxel</h2><p>Dieci viste ImageGen · 1 px</p></div>
+      <p class="status" id="status" role="status">Caricamento dei due scafi…</p>
+    </section>
+    <section class="controls" aria-label="Strumenti di confronto">
+      <div class="group" id="angles" role="group" aria-label="Inquadratura">
+        <button data-angle="quarter" aria-pressed="true">Tre quarti</button><button data-angle="top">Dorso</button><button data-angle="side">Fiancata</button><button data-angle="stern">Poppa</button><button data-angle="belly">Ventre</button>
+      </div>
+      <div class="group secondary" role="group" aria-label="Modalità">
+        <button id="rotate" aria-pressed="false">Orbita lenta</button><button id="clay" aria-pressed="false">Solo volume</button>
+      </div>
+    </section>
+    <footer>Trascina su una nave per ruotarle entrambe <i>·</i> Rotella per lo zoom</footer>
+  </main>
+</body>
+</html>
