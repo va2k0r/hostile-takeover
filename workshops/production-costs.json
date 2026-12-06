@@ -1,7 +1,7 @@
 {
   "schemaVersion": 5,
   "fleetScale": 1,
-  "description": "Each Shipyard supports 10 Fighters and one active Capital. Each settled system shares one 180-unit FTL freighter per industrial faction. It can use the full hold in either direction. One unit of any material or finished product takes one unit of space. Artillery spends 36 Fissiles per missile. Against a known shield an Armory enables a 108-Crystal scrambler on each supplied round. Structure point defense has a fixed 20-second recharge. A Shield Generator absorbs missile damage with field HP and spends delivered Crystals only to regenerate missing HP. One dedicated Harvester per attacking Extractor sustains the field.",
+  "description": "Each Shipyard supports 10 Fighters and one active Capital. Each settled system shares one 150-unit FTL freighter per industrial faction. It can use the full hold in either direction. One unit of any material or finished product takes one unit of space. Artillery spends 36 Fissiles per missile. Against a known shield an Armory enables a 108-Crystal scrambler on each supplied round. Structure point defense has a fixed 20-second recharge. A Shield Generator absorbs missile damage with field HP and spends delivered Crystals only to regenerate missing HP. One dedicated Harvester per attacking Extractor sustains the field.",
   "unitFreight": true,
   "systemFreight": true,
   "cycleSeconds": 5,
