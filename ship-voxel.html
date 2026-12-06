@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101616">
+  <title>Morsa · Hangar sperimentale · Hostile Takeover</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/shipVoxel-DrjHZTrA.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-yVuF7QFE.js">
+  <link rel="stylesheet" crossorigin href="./assets/shipVoxel-BWnrAY6d.css">
+</head>
+<body>
+  <main>
+    <header>
+      <a href="./models.html">‹ Hangar</a>
+      <span>Hostile Takeover</span>
+    </header>
+    <section class="frame" aria-label="Studio tridimensionale della Morsa">
+      <div class="heading"><p>Studio di ricostruzione</p><h1>Morsa</h1><span>Rimorchiatore da recupero orbitale</span></div>
+      <div id="view" tabindex="0" role="region" aria-label="Nave tridimensionale. Trascina per ruotare, usa la rotella per avvicinarti. Puoi usare anche le frecce e i tasti più e meno."></div>
+      <figure id="reference" hidden><img alt="Riferimento ImageGen della Morsa visto a tre quarti"><figcaption>Immagine di confronto · ImageGen</figcaption></figure>
+      <p class="status" id="status" role="status">Ricostruzione in caricamento…</p>
+      <div class="readout"><span id="format">Volume a voxel</span><strong id="resolution"></strong></div>
+    </section>
+    <section class="controls" aria-label="Strumenti di ispezione">
+      <div class="group" id="angles" role="group" aria-label="Inquadratura">
+        <button data-angle="quarter" aria-pressed="true">Tre quarti</button><button data-angle="top">Dorso</button><button data-angle="side">Fiancata</button><button data-angle="stern">Poppa</button>
+      </div>
+      <div class="group secondary" role="group" aria-label="Modalità">
+        <button id="rotate" aria-pressed="false">Orbita lenta</button><button id="clay" aria-pressed="false">Solo volume</button><button id="compare" aria-pressed="false">Riferimento 2D</button>
+      </div>
+    </section>
+    <footer>Trascina per orbitare <i>·</i> Rotella per lo zoom <i>·</i> Frecce per ruotare</footer>
+  </main>
+</body>
+</html>
