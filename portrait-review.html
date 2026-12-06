@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11181a" />
+    <link rel="icon" href="./icon.svg" />
+    <title>Selezione ritratti · Hostile Takeover</title>
+    <script type="module" crossorigin src="./assets/portraitReview--MiQw1TW.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-CAf6gxW1.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DJNO9AYH.js">
+    <link rel="modulepreload" crossorigin href="./assets/RoomEnvironment-CpKSJTDP.js">
+    <link rel="modulepreload" crossorigin href="./assets/random-fbURcrJ2.js">
+    <link rel="modulepreload" crossorigin href="./assets/schema-CS1Cgtba.js">
+    <link rel="modulepreload" crossorigin href="./assets/identity-Catq8Kwt.js">
+    <link rel="modulepreload" crossorigin href="./assets/portrait-relief-BQe8_0gD.js">
+    <link rel="stylesheet" crossorigin href="./assets/portraitReview-CQY2v9lf.css">
+  </head>
+  <body>
+    <header class="mast">
+      <a href="./" class="brand"
+        ><img src="./icon.svg" width="25" height="25" alt="" />Hostile
+        Takeover</a
+      >
+      <a class="studio-link" href="./portraits.html">Laboratorio ritratti ↗</a>
+    </header>
+    <main>
+      <section class="stage" aria-label="Anteprima del ritratto">
+        <div id="view" aria-busy="true"></div>
+        <span id="gesture" aria-hidden="true" hidden></span>
+        <div class="stage-caption">
+          <span id="family"></span><a id="inspect">Apri nel laboratorio ↗</a>
+        </div>
+        <p id="status" role="status">Apro il ritratto…</p>
+      </section>
+      <section class="desk">
+        <h1>Selezione ritratti</h1>
+        <div class="modes" aria-label="Serie da valutare">
+          <button id="forms" aria-pressed="true">Forme</button
+          ><button id="kits" aria-pressed="false">Tenute</button>
+        </div>
+        <div class="ledger">
+          <label for="queue">Mostra</label
+          ><select id="queue">
+            <option value="pending">Da valutare</option>
+            <option value="approved">Accettati</option>
+            <option value="rejected">Scartati</option>
+          </select>
+        </div>
+        <div id="species-filter" class="ledger" hidden>
+          <label for="species">Creatura</label
+          ><select id="species">
+            <option value="">Tutte</option>
+          </select>
+        </div>
+        <progress
+          id="progress"
+          value="0"
+          max="1"
+          aria-label="Avanzamento"
+        ></progress>
+        <p id="counts"></p>
+        <div class="identity">
+          <h2 id="name"></h2>
+          <p id="outfit"></p>
+        </div>
+        <div class="verdicts">
+          <button id="reject" disabled>
+            <span aria-hidden="true">×</span> Scarta <kbd>←</kbd>
+          </button>
+          <button id="accept" disabled>
+            <span aria-hidden="true">✓</span> Accetta <kbd>→</kbd>
+          </button>
+        </div>
+        <p class="hint">Trascina il ritratto o usa le frecce ← →.</p>
+        <div class="paging">
+          <button id="undo" disabled>↶ Annulla</button
+          ><span
+            ><button id="prev" aria-label="Scheda precedente">‹</button
+            ><button id="next" aria-label="Scheda successiva">›</button></span
+          >
+        </div>
+        <footer>
+          <span id="store-status">Scelte salvate in questo browser</span
+          ><button id="export">Esporta JSON ↓</button>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
