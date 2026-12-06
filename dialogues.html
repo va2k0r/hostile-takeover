@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#11191d" />
     <link rel="icon" href="./icon.svg" />
     <title>Fazioni e dialoghi · Hostile Takeover</title>
-    <script type="module" crossorigin src="./assets/dialogues-XO02ldNT.js"></script>
+    <script type="module" crossorigin src="./assets/dialogues-CyBssp6y.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/random-fbURcrJ2.js">
     <link rel="modulepreload" crossorigin href="./assets/schema-CS1Cgtba.js">
-    <link rel="modulepreload" crossorigin href="./assets/identity-vuRwSA0q.js">
-    <link rel="modulepreload" crossorigin href="./assets/content-CsxA-Sy_.js">
+    <link rel="modulepreload" crossorigin href="./assets/identity-CTNmmM7G.js">
+    <link rel="modulepreload" crossorigin href="./assets/content-hjOQBJGN.js">
     <link rel="modulepreload" crossorigin href="./assets/fieldGuide-k8Ff1-aT.js">
-    <link rel="stylesheet" crossorigin href="./assets/dialogues-BZhgoAkn.css">
+    <link rel="stylesheet" crossorigin href="./assets/dialogues-DEh8llfg.css">
   </head>
   <body>
     <header>
@@ -26,76 +26,77 @@
     <main>
       <h1>Fazioni e dialoghi</h1>
       <p>
-        Apri una categoria per leggere i testi in inglese e approvare o scartare
-        ogni voce.
+        Approva o scarta un tema intero oppure apri i suoi sottogruppi. I gruppi
+        già toccati mostrano le tue scelte accanto a una voce ancora da
+        valutare.
       </p>
-      <table class="families">
-        <thead>
-          <tr>
-            <th>Categoria</th>
-            <th>Chi incontri</th>
-            <th>Cosa puoi leggere</th>
-          </tr>
-        </thead>
-        <tbody id="families"></tbody>
-      </table>
-      <details class="combinations">
-        <summary>Come si combinano i dialoghi?</summary>
-        <div id="combinations"></div>
-      </details>
-      <button
-        class="shared"
-        data-family="shared"
-        aria-expanded="false"
-        aria-controls="editor"
-      >
-        Radio operativa e ordini · archivio comune
-      </button>
-      <section id="editor" hidden aria-labelledby="family-title">
-        <h2 id="family-title" tabindex="-1"></h2>
-        <p>
-          Le voci da valutare e quelle approvate possono comparire. Scarta una
-          voce per escluderla ovunque ricorra. Nei rapporti radio, {1} e {2}
-          indicano dati della partita.
-        </p>
+      <section id="editor" aria-label="Revisione per gruppi">
+        <div id="progress"></div>
+        <div class="views" role="group" aria-label="Gruppi da visualizzare">
+          <button data-view="started">Dalle mie decisioni</button>
+          <button data-view="all">Tutti i gruppi</button>
+          <button data-view="new">Da iniziare</button>
+          <button data-view="done">Completati</button>
+        </div>
         <div class="filters">
           <label
-            >Cerca<input
-              type="search"
+            >Cerca un gruppo o una frase<input
               id="search"
-              placeholder="Testo, governo o situazione"
+              type="search"
+              placeholder="Es. ritirata, cargo, cantiere"
           /></label>
-          <label>Contesto<select id="channel"></select></label>
+          <label
+            >Categoria<select id="family">
+              <option value="">Tutte le fazioni</option>
+            </select></label
+          >
+          <label
+            >Contesto<select id="channel">
+              <option value="">Tutti i contesti</option>
+            </select></label
+          >
           <label
             >Tipo<select id="kind">
               <option value="">Nomi e frasi</option>
-              <option value="name">Nomi</option>
               <option value="phrase">Frasi</option>
-            </select></label
-          >
-          <label
-            >Decisione<select id="decision">
-              <option value="">Tutte</option>
-              <option value="pending">Da valutare</option>
-              <option value="approved">Approvate</option>
-              <option value="rejected">Scartate</option>
+              <option value="name">Nomi</option>
             </select></label
           >
         </div>
+        <div class="controls">
+          <label
+            >Applica i pulsanti di gruppo a
+            <select id="scope">
+              <option value="pending">Solo voci da valutare</option>
+              <option value="all">
+                Tutte le voci, incluse le già valutate
+              </option>
+            </select></label
+          >
+          <button id="undo" hidden>Annulla ultimo blocco</button>
+        </div>
+        <p id="status" role="status"></p>
+        <button id="back" hidden>← Tutti i temi</button>
         <div class="pages">
           <span id="matches" aria-live="polite"></span
           ><button id="prev">Indietro</button><button id="next">Avanti</button>
         </div>
-        <table class="entries">
+        <div id="groups"></div>
+      </section>
+      <details class="combinations">
+        <summary>Categorie di fazioni e combinazioni dei dialoghi</summary>
+        <table class="families">
           <thead>
             <tr>
-              <th>Nome o frase</th>
-              <th>Decisione</th>
+              <th>Categoria</th>
+              <th>Chi incontri</th>
+              <th>Cosa puoi leggere</th>
             </tr>
           </thead>
-          <tbody id="entries"></tbody>
+          <tbody id="families"></tbody>
         </table>
-      </section>
+        <div id="combinations"></div>
+      </details>
       <footer>
         <span
           >Le decisioni si salvano in questo browser. Riapri la partita per
@@ -104,7 +105,6 @@
         ><button id="import">Importa decisioni</button
         ><input id="file" type="file" accept=".json,application/json" hidden />
       </footer>
-      <p id="status" role="status"></p>
     </main>
   </body>
 </html>
