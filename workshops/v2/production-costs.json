@@ -16,8 +16,8 @@
   "capitalMissileVsArtillery": 0.45,
   "minArtilleryExtractors": 2,
   "siegeEconomy": { "fissilesPerMissile": 36, "scrambler": { "crystalsPerMissile": 108, "defenseSeconds": 20, "energyPenetration": 0.5 } },
-  "fighter": { "Metals": 15, "Volatiles": 20 },
-  "capital": { "Metals": 160, "Volatiles": 300 },
+  "fighter": { "Metals": 20, "Volatiles": 20 },
+  "capital": { "Metals": 250, "Volatiles": 250 },
   "equipment": {
     "GateScramblers": { "PlasmaModules": 2, "EnergyFieldModules": 2 },
     "WeaponsSystems": { "Fissiles": 180, "Volatiles": 120 },
@@ -33,11 +33,11 @@
     "AdvancedWorkshop": { "Metals": 480, "Volatiles": 720, "WeaponsSystems": 1, "Deflectors": 1 },
     "Mine":      { "Metals": 12, "Volatiles": 18 },
     "Refinery":  { "Metals": 12, "Volatiles": 18 },
-    "Extractor": { "Metals": 96, "Volatiles": 144 },
+    "Extractor": { "Metals": 36, "Volatiles": 48 },
     "Gate": { "Metals": 96, "Volatiles": 36, "Crystals": 72 },
     "Harvester": { "Metals": 96, "Volatiles": 144 },
     "ShieldGenerator": { "Metals": 96, "Volatiles": 0, "Crystals": 72 },
-    "Artillery": { "Metals": 96,  "Volatiles": 0, "Fissiles": 72 },
+    "Artillery": { "Metals": 36, "Volatiles": 0, "Fissiles": 18 },
     "Shipyard":  { "Metals": 400, "Volatiles": 600, "Crystals": 150 }
   }
 }
