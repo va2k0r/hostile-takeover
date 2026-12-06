@@ -11,6 +11,7 @@
   "firstAdvancedModuleFraction": 0.25,
   "constructionTiers": "component-kits",
   "plasmaFighterScramblers": true,
+  "gateScramblerRoundTrip": true,
   "capitalShieldHP": 1680,
   "kineticShield": { "capacity": 3000, "repairSeconds": 180, "deflectors": 3, "settlingSeconds": 6, "dockFitting": true },
   "capitalMissileVsArtillery": 0.45,
@@ -19,7 +20,7 @@
   "fighter": { "Metals": 20, "Volatiles": 20 },
   "capital": { "Metals": 250, "Volatiles": 250 },
   "equipment": {
-    "GateScramblers": { "PlasmaModules": 2, "EnergyFieldModules": 2 },
+    "GateScramblers": { "PlasmaModules": 1, "EnergyFieldModules": 2 },
     "WeaponsSystems": { "Fissiles": 180, "Volatiles": 120 },
     "Deflectors": { "Metals": 80, "Crystals": 120 },
     "EnergyFieldModules": { "Deflectors": 4, "Crystals": 360 },
