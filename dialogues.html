@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#11191d" />
     <link rel="icon" href="./icon.svg" />
     <title>Fazioni e dialoghi · Hostile Takeover</title>
-    <script type="module" crossorigin src="./assets/dialogues-CyBssp6y.js"></script>
+    <script type="module" crossorigin src="./assets/dialogues-DhATKep8.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/random-fbURcrJ2.js">
     <link rel="modulepreload" crossorigin href="./assets/schema-CS1Cgtba.js">
     <link rel="modulepreload" crossorigin href="./assets/identity-CTNmmM7G.js">
-    <link rel="modulepreload" crossorigin href="./assets/content-hjOQBJGN.js">
+    <link rel="modulepreload" crossorigin href="./assets/content-BUg-Ss-I.js">
     <link rel="modulepreload" crossorigin href="./assets/fieldGuide-k8Ff1-aT.js">
-    <link rel="stylesheet" crossorigin href="./assets/dialogues-DEh8llfg.css">
+    <link rel="stylesheet" crossorigin href="./assets/dialogues-DnURubki.css">
   </head>
   <body>
     <header>
@@ -25,82 +25,101 @@
     </header>
     <main>
       <h1>Fazioni e dialoghi</h1>
-      <p>
-        Approva o scarta un tema intero oppure apri i suoi sottogruppi. I gruppi
-        già toccati mostrano le tue scelte accanto a una voce ancora da
-        valutare.
-      </p>
-      <section id="editor" aria-label="Revisione per gruppi">
-        <div id="progress"></div>
-        <div class="views" role="group" aria-label="Gruppi da visualizzare">
-          <button data-view="started">Dalle mie decisioni</button>
-          <button data-view="all">Tutti i gruppi</button>
-          <button data-view="new">Da iniziare</button>
-          <button data-view="done">Completati</button>
-        </div>
-        <div class="filters">
-          <label
-            >Cerca un gruppo o una frase<input
-              id="search"
-              type="search"
-              placeholder="Es. ritirata, cargo, cantiere"
-          /></label>
-          <label
-            >Categoria<select id="family">
-              <option value="">Tutte le fazioni</option>
-            </select></label
-          >
-          <label
-            >Contesto<select id="channel">
-              <option value="">Tutti i contesti</option>
-            </select></label
-          >
-          <label
-            >Tipo<select id="kind">
-              <option value="">Nomi e frasi</option>
-              <option value="phrase">Frasi</option>
-              <option value="name">Nomi</option>
-            </select></label
-          >
-        </div>
-        <div class="controls">
-          <label
-            >Applica i pulsanti di gruppo a
-            <select id="scope">
-              <option value="pending">Solo voci da valutare</option>
-              <option value="all">
-                Tutte le voci, incluse le già valutate
-              </option>
-            </select></label
-          >
-          <button id="undo" hidden>Annulla ultimo blocco</button>
-        </div>
+      <nav class="rounds" aria-label="Edizione dei dialoghi">
+        <a href="#proposte" id="round-new">Nuove proposte</a>
+        <a href="#catalogo" id="round-archive">Catalogo precedente</a>
+      </nav>
+      <div class="review-feedback">
         <p id="status" role="status"></p>
-        <button id="back" hidden>← Tutti i temi</button>
-        <div class="pages">
-          <span id="matches" aria-live="polite"></span
-          ><button id="prev">Indietro</button><button id="next">Avanti</button>
+        <button id="undo" hidden>Annulla ultimo blocco</button>
+      </div>
+      <section id="proposte" aria-label="Nuove battute da valutare">
+        <div class="round-heading">
+          <h2>Nuove battute</h2>
+          <span id="round-progress"></span>
         </div>
-        <div id="groups"></div>
+        <p>
+          Leggi le sei battute di un gruppo e approvale o scartale con un clic.
+        </p>
+        <div id="proposal-groups"></div>
       </section>
-      <details class="combinations">
-        <summary>Categorie di fazioni e combinazioni dei dialoghi</summary>
-        <table class="families">
-          <thead>
-            <tr>
-              <th>Categoria</th>
-              <th>Chi incontri</th>
-              <th>Cosa puoi leggere</th>
-            </tr>
-          </thead>
-          <tbody id="families"></tbody>
-        </table>
-        <div id="combinations"></div>
-      </details>
+      <div id="catalogo" hidden>
+        <p>
+          Approva o scarta un tema intero oppure apri i suoi sottogruppi. I
+          gruppi già toccati mostrano le tue scelte accanto a una voce ancora da
+          valutare.
+        </p>
+        <section id="editor" aria-label="Revisione per gruppi">
+          <div id="progress"></div>
+          <div class="views" role="group" aria-label="Gruppi da visualizzare">
+            <button data-view="started">Dalle mie decisioni</button>
+            <button data-view="all">Tutti i gruppi</button>
+            <button data-view="new">Da iniziare</button>
+            <button data-view="done">Completati</button>
+          </div>
+          <div class="filters">
+            <label
+              >Cerca un gruppo o una frase<input
+                id="search"
+                type="search"
+                placeholder="Es. ritirata, cargo, cantiere"
+            /></label>
+            <label
+              >Categoria<select id="family">
+                <option value="">Tutte le fazioni</option>
+              </select></label
+            >
+            <label
+              >Contesto<select id="channel">
+                <option value="">Tutti i contesti</option>
+              </select></label
+            >
+            <label
+              >Tipo<select id="kind">
+                <option value="">Nomi e frasi</option>
+                <option value="phrase">Frasi</option>
+                <option value="name">Nomi</option>
+              </select></label
+            >
+          </div>
+          <div class="controls">
+            <label
+              >Applica i pulsanti di gruppo a
+              <select id="scope">
+                <option value="pending">Solo voci da valutare</option>
+                <option value="all">
+                  Tutte le voci, incluse le già valutate
+                </option>
+              </select></label
+            >
+          </div>
+          <button id="back" hidden>← Tutti i temi</button>
+          <div class="pages">
+            <span id="matches" aria-live="polite"></span
+            ><button id="prev">Indietro</button
+            ><button id="next">Avanti</button>
+          </div>
+          <div id="groups"></div>
+        </section>
+        <details class="combinations">
+          <summary>Categorie di fazioni e combinazioni dei dialoghi</summary>
+          <table class="families">
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Chi incontri</th>
+                <th>Cosa puoi leggere</th>
+              </tr>
+            </thead>
+            <tbody id="families"></tbody>
+          </table>
+          <div id="combinations"></div>
+        </details>
+      </div>
       <footer>
         <span
-          >Le decisioni si salvano in questo browser. Riapri la partita per
-          applicarle anche ai nomi sulla mappa.</span
+          >Le decisioni si salvano in questo browser. Esportale per il prossimo
+          giro di scrittura.</span
         ><button id="export">Esporta decisioni</button
         ><button id="import">Importa decisioni</button
         ><input id="file" type="file" accept=".json,application/json" hidden />
