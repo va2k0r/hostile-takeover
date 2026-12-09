@@ -21,7 +21,7 @@
   "minArtilleryExtractors": 2,
   "siegeEconomy": { "fissilesPerMissile": 36, "scrambler": { "crystalsPerMissile": 108, "defenseSeconds": 20, "energyPenetration": 0.5 } },
   "fighter": { "Metals": 20, "Volatiles": 20 },
-  "capital": { "Metals": 900, "Volatiles": 900 },
+  "capital": { "Metals": 450, "Volatiles": 450 },
   "equipment": {
     "GateScramblers": { "PlasmaModules": 1, "EnergyFieldModules": 2 },
     "WeaponsSystems": { "Fissiles": 180, "Volatiles": 120 },
