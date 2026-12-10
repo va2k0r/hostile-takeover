@@ -11,7 +11,6 @@
   "supplyReferenceSeconds": 25,
   "ftlBuilderCostMultiplier": 2,
   "firstEconomyKitFunding": 0.75,
-  "firstAdvancedModuleFraction": 0.25,
   "constructionTiers": "component-kits",
   "plasmaFighterScramblers": true,
   "gateScramblerRoundTrip": true,
@@ -24,25 +23,25 @@
   "fighter": { "Metals": 20, "Volatiles": 20 },
   "capital": { "Metals": 500, "Volatiles": 500 },
   "equipment": {
-    "GateScramblers": { "PlasmaModules": 1, "EnergyFieldModules": 2 },
-    "WeaponsSystems": { "Fissiles": 125, "Volatiles": 125 },
-    "Deflectors": { "Metals": 85, "Crystals": 85 },
-    "EnergyFieldModules": { "Deflectors": 4, "Crystals": 250 },
-    "PlasmaModules": { "WeaponsSystems": 6, "Crystals": 375 }
+    "GateScramblers": { "PlasmaModules": 1, "EnergyFieldModules": 1 },
+    "WeaponsSystems": { "Fissiles": 200, "Volatiles": 200 },
+    "Deflectors": { "Metals": 200, "Crystals": 200 },
+    "EnergyFieldModules": { "Deflectors": 2, "Crystals": 200 },
+    "PlasmaModules": { "WeaponsSystems": 3, "Crystals": 400 }
   },
   "builders": {
     "Armory": { "Metals": 300, "Volatiles": 0, "Fissiles": 300 },
     "Foundry": { "Metals": 300, "Volatiles": 0, "Crystals": 300 },
-    "Assembler": { "Metals": 375, "Volatiles": 375, "WeaponsSystems": 1 },
-    "Forge": { "Metals": 300, "Volatiles": 300, "Deflectors": 1 },
-    "AdvancedWorkshop": { "Metals": 600, "Volatiles": 600, "WeaponsSystems": 1, "Deflectors": 1 },
+    "Assembler": { "Metals": 100, "Volatiles": 100, "WeaponsSystems": 1 },
+    "Forge": { "Metals": 100, "Volatiles": 100, "Deflectors": 1 },
+    "AdvancedWorkshop": { "Metals": 300, "Volatiles": 300, "WeaponsSystems": 1, "Deflectors": 1 },
     "Mine":      { "Metals": 20, "Volatiles": 20 },
     "Refinery":  { "Metals": 20, "Volatiles": 20 },
     "Extractor": { "Metals": 50, "Volatiles": 50 },
-    "Gate": { "Metals": 100, "Volatiles": 100, "Crystals": 100 },
-    "Harvester": { "Metals": 150, "Volatiles": 150 },
-    "ShieldGenerator": { "Metals": 100, "Volatiles": 0, "Crystals": 100 },
-    "Artillery": { "Metals": 40, "Volatiles": 0, "Fissiles": 40 },
-    "Shipyard":  { "Metals": 400, "Volatiles": 400, "Crystals": 400 }
+    "Gate": { "Metals": 50, "Volatiles": 50, "Crystals": 50 },
+    "Harvester": { "Metals": 50, "Volatiles": 50 },
+    "ShieldGenerator": { "Metals": 50, "Volatiles": 0, "Crystals": 50 },
+    "Artillery": { "Metals": 50, "Volatiles": 0, "Fissiles": 50 },
+    "Shipyard":  { "Metals": 300, "Volatiles": 300, "Crystals": 300 }
   }
 }
