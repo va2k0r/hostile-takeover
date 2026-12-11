@@ -1,7 +1,7 @@
 {
   "schemaVersion": 5,
   "fleetScale": 1,
-  "description": "At standard pacing each Mine, Refinery, Extractor and Harvester supplies 50 units per minute. Standard manufacturing recipes use equal quantities of each required raw material. Each Shipyard supports 10 Fighters and one active Capital. Each settled system shares one 150-unit FTL freighter per industrial faction. It can use the full hold in either direction. One unit of any material or finished product takes one unit of space. Artillery spends 25 Fissiles per missile. Against a known shield an Armory enables a 75-Crystal scrambler on each supplied round. Structure point defense has a fixed 20-second recharge. A Shield Generator absorbs missile damage with field HP and spends delivered Crystals only to regenerate missing HP. One dedicated Harvester per attacking Extractor sustains the field.",
+  "description": "At standard pacing each Mine, Refinery, Extractor and Harvester supplies 50 units per minute. Standard manufacturing recipes use equal quantities of each required raw material. Each Shipyard supports 10 Fighters and one active Capital. Each settled system shares one 150-unit FTL freighter per industrial faction. It can use the full hold in either direction. One unit of any material or finished product takes one unit of space. Artillery spends 40 Fissiles to bombard a structure in another system and 25 Fissiles on other targets. Against a known shield an Armory enables a 75-Crystal scrambler on each supplied round. Structure point defense has a fixed 20-second recharge. A Shield Generator absorbs missile damage with field HP and spends delivered Crystals only to regenerate missing HP. One dedicated Harvester per attacking Extractor sustains the field.",
   "unitFreight": true,
   "equalBaseExtraction": true,
   "producerUnitsPerMinute": 50,
@@ -19,7 +19,7 @@
   "kineticShield": { "capacity": 3000, "repairSeconds": 180, "deflectors": 3, "settlingSeconds": 6, "dockFitting": true },
   "capitalMissileVsArtillery": 0.45,
   "minArtilleryExtractors": 2,
-  "siegeEconomy": { "fissilesPerMissile": 25, "scrambler": { "crystalsPerMissile": 75, "defenseSeconds": 20, "energyPenetration": 0.5 } },
+  "siegeEconomy": { "fissilesPerMissile": 25, "remoteSiegeFissiles": 40, "scrambler": { "crystalsPerMissile": 75, "defenseSeconds": 20, "energyPenetration": 0.5 } },
   "fighter": { "Metals": 20, "Volatiles": 20 },
   "capital": { "Metals": 500, "Volatiles": 500 },
   "equipment": {
