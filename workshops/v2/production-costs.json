@@ -42,6 +42,6 @@
     "Harvester": { "Metals": 50, "Volatiles": 50 },
     "ShieldGenerator": { "Metals": 50, "Volatiles": 0, "Crystals": 50 },
     "Artillery": { "Metals": 50, "Volatiles": 0, "Fissiles": 50 },
-    "Shipyard":  { "Metals": 300, "Volatiles": 300, "Crystals": 300 }
+    "Shipyard":  { "Metals": 600, "Volatiles": 600 }
   }
 }
