@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#172025" />
+    <title>Occaso e Cenere · Hostile Takeover</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #243138;
+        color: #f6f3e7;
+        font:
+          14px Arial,
+          sans-serif;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      #hud {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(180deg, #07101480, transparent 16%, transparent 78%, #081315b5);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 27px 32px;
+      }
+      #hud[hidden] {
+        display: none;
+      }
+      header,
+      footer,
+      nav,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+      }
+      header {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
+        text-shadow: 0 1px 5px #18201fa6;
+      }
+      header i {
+        display: inline-block;
+        width: 25px;
+        height: 12px;
+        transform: skewX(-19deg);
+        background: repeating-linear-gradient(90deg, #ffbb4a 0 6px, transparent 6px 9px);
+        margin-right: 12px;
+        vertical-align: -1px;
+      }
+      button {
+        pointer-events: auto;
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        height: 36px;
+        padding: 0 15px;
+        white-space: nowrap;
+        letter-spacing: 0.03em;
+      }
+      nav,
+      .tools {
+        background: #121c22c9;
+        border: 1px solid #ffffff3d;
+        border-radius: 4px;
+        backdrop-filter: blur(15px);
+        padding: 3px;
+        gap: 1px;
+      }
+      nav button,
+      .tools button {
+        border-radius: 2px;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1;
+      }
+      button:hover {
+        background: #ffffff24;
+      }
+      button[aria-pressed="true"] {
+        color: #1b2225;
+        background: #f4bd63;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: clamp(23px, 2.4vw, 47px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        margin: 0 0 6px;
+      }
+      footer {
+        align-items: flex-end;
+        text-shadow: 0 1px 6px #10181bab;
+      }
+      footer span {
+        font-size: 13px;
+        letter-spacing: 0.025em;
+      }
+      #guide {
+        font-size: 12px;
+        line-height: 1.55;
+        text-align: right;
+      }
+      #guide b {
+        color: #ffca76;
+      }
+      #busy {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+      }
+      @media (max-width: 1150px) {
+        #guide {
+          display: none;
+        }
+        #hud {
+          padding: 18px;
+        }
+      }
+      @media (max-width: 850px) {
+        footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        button {
+          padding: 0 9px;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/occaso-CsSNYUxZ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-BAaEOzFB.js">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-CTdpep_u.js">
+  </head>
+  <body>
+    <canvas aria-label="Scena 3D interattiva di Occaso e Cenere"></canvas>
+    <div id="busy">Preparazione della scena 3D…</div>
+    <div id="hud" hidden>
+      <header>
+        <div><i></i>Hostile Takeover</div>
+        <div class="tools">
+          <button id="reset" title="Ripristina l’inquadratura (R)">Ricomponi</button>
+          <button id="export" title="Scarica il modello in formato GLB">Scarica 3D ↓</button>
+          <button id="hide" title="Nascondi o mostra i controlli con H">Nascondi UI · H</button>
+        </div>
+      </header>
+      <footer>
+        <div>
+          <h1></h1>
+          <span id="caption"></span>
+        </div>
+        <nav aria-label="Inquadrature">
+          <button data-view="ship">Occaso</button>
+          <button data-view="tower">Cenere</button>
+          <button data-view="pass">Sorvolo</button>
+          <button data-view="lock">Banchina</button>
+          <button data-view="deck">Ponte</button>
+          <button data-view="crown">Collettore</button>
+        </nav>
+        <div id="guide">Trascina per ruotare · Rotella per lo zoom<br />Doppio clic per puntare un dettaglio</div>
+      </footer>
+    </div>
+  </body>
+</html>
